@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hình học Riemann — Tensor độ cong Riemann</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--ink:#edf5ff;--muted:#a8bad0;--cyan:#69e1e8;--gold:#ffd27a;--pink:#f39acb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#183456 0,#07111f 55%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.shell{width:min(100%,560px);min-height:100vh;margin:auto;padding:18px 16px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+.counter{color:var(--muted);font-size:13px}
+h1{font-size:clamp(27px,7vw,40px);line-height:1.08;margin:8px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.player{background:#13243a;border:1px solid #2d4967;border-radius:16px;padding:12px;margin:14px 0 18px}
+.playerrow{display:flex;align-items:center;gap:11px}
+.play{border:0;border-radius:50%;width:42px;height:42px;background:var(--cyan);color:#06111d;font-size:17px;font-weight:900;cursor:pointer;flex:none}
+.track{min-width:0;flex:1}.track strong{display:block;font-size:13px}.track small{color:var(--muted);font-size:11px}
+.time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--cyan);margin:10px 0 0}
+.scene{height:530px;min-height:490px;max-height:530px;background:linear-gradient(155deg,#13263e,#0d1a2b);border:1px solid #29425e;border-radius:24px;padding:18px;display:flex;flex-direction:column;overflow:hidden}
+.sceneNo{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;flex:none}
+h2{font-size:25px;line-height:1.16;margin:9px 0 12px;flex:none}
+.visual{height:170px;min-height:170px;flex:none;border-radius:17px;background:radial-gradient(circle at 50% 45%,#1e4363,#0b1727 72%);display:grid;place-items:center;overflow:hidden;margin:2px 0 14px}
+svg{width:100%;height:100%;display:block}
+.bodycopy{flex:1;min-height:0;overflow:hidden;color:#d5e3f2;font-size:14px;line-height:1.42}
+.bodycopy strong{color:white}
+.note{border-left:3px solid var(--cyan);padding:9px 12px;margin-top:10px;background:#122b40;border-radius:0 10px 10px 0;color:#d9edf5;font-size:13px;flex:none}
+.nav{display:flex;align-items:center;gap:10px;margin-top:15px}
+.nav button{flex:1;border:1px solid #3b5a79;background:#142a42;color:var(--ink);padding:12px;border-radius:12px;font-weight:700;cursor:pointer}
+.nav button.primary{background:var(--cyan);color:#06111d;border-color:var(--cyan)}
+.nav button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;justify-content:center;gap:6px;margin:14px 0}
+.dot{width:6px;height:6px;border-radius:50%;background:#39516b}.dot.on{background:var(--cyan);width:20px;border-radius:5px}
+.credits{margin-top:18px;padding:14px;border:1px solid #29425e;border-radius:16px;background:#0c1929;color:var(--muted);font-size:12px}
+.credits strong{color:var(--ink)}a{color:var(--cyan)}
+.footer{font-size:11px;color:#8297af;text-align:center;margin-top:14px}
+@media(min-width:560px){.shell{padding-top:26px}.scene{height:550px;min-height:530px;max-height:550px}}
+@media(max-width:390px){.scene{padding:15px}.scene .visual{height:150px;min-height:150px}.bodycopy{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="top"><div class="kicker">Riemannian geometry · Bài 04</div><div class="counter" id="counter">01 / 06</div></div>
+  <h1>Tensor độ cong Riemann</h1>
+  <p class="sub">Một cách đo xem không gian cong như thế nào.</p>
+  <section class="player" aria-label="Trình phát nhạc">
+    <div class="playerrow">
+      <button class="play" id="toggle" aria-label="Phát nhạc">▶</button>
+      <div class="track"><strong id="trackTitle">On &amp; On — Cartoon, Jéja feat. Daniel Levi</strong><small id="trackSubtitle">NCS Release · Nhạc nền bài học</small></div>
+      <div class="time" id="clock">00:00</div>
+    </div>
+    <label for="trackSelect" style="display:block;margin-top:10px;color:var(--muted);font-size:12px">Chọn bài nhạc</label>
+    <select id="trackSelect" style="width:100%;margin-top:5px;padding:9px 10px;border-radius:9px;border:1px solid #3b5a79;background:#0c1929;color:var(--ink);font:inherit">
+      <option value="onandon">On &amp; On — Cartoon, Jéja</option><option value="symbolism">Symbolism — Electro-Light</option>
+    </select>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua nhạc">
+    <audio id="music" preload="metadata" src="assets/music.mp3"></audio>
+  </section>
+  <section class="scene">
+    <div class="sceneNo" id="sceneNo">01 · Ý tưởng</div>
+    <h2 id="sceneTitle">Độ cong có thể được đo</h2>
+    <div class="visual" id="sceneVisual"><svg viewBox="0 0 400 220" role="img" aria-label="Mặt phẳng và mặt cầu"><path d="M35 150 Q100 120 165 150 T295 150" fill="none" stroke="#69e1e8" stroke-width="4"/><circle cx="200" cy="105" r="65" fill="#123b58" stroke="#ffd27a" stroke-width="3"/><path d="M135 105 Q200 40 265 105" fill="none" stroke="#f39acb" stroke-width="4"/></svg></div>
+    <div class="bodycopy" id="sceneBody">Trên mặt phẳng, các đường song song có thể giữ nguyên khoảng cách. Trên mặt cong, hình học của các đường và khoảng cách có thể khác đi. Tensor độ cong Riemann là công cụ mô tả sự khác biệt đó.</div>
+    <div class="note" id="sceneNote">Ý chính: tensor độ cong cho biết hình học thay đổi ra sao khi ta di chuyển trong không gian.</div>
+  </section>
+  <div class="dots" id="dots"></div>
+  <div class="nav"><button id="prev">← Trước</button><button class="primary" id="next">Tiếp theo →</button></div>
+  <section class="credits">
+    <strong>Music credits</strong><br>
+    <div id="creditOnandon">Song: Cartoon, Jéja - On &amp; On (feat. Daniel Levi) [NCS Release]<br>Music provided by NoCopyrightSounds<br>Free Download/Stream: <a href="https://ncs.io/onandon" target="_blank" rel="noopener">https://ncs.io/onandon</a></div>
+    <div id="creditSymbolism" style="display:none;margin-top:10px">Song: Electro-Light - Symbolism [NCS Release]<br>Music provided by NoCopyrightSounds<br>Free Download/Stream: <a href="https://ncs.io/symbolism" target="_blank" rel="noopener">https://ncs.io/symbolism</a></div>
+    <br><strong>Ghi chú giấy phép:</strong> NCS cho phép dùng miễn phí trong video/livestream của nhà sáng tạo độc lập khi ghi công. Các hình thức khác có thể cần giấy phép riêng. Xem <a href="https://ncs.io/usage-policy" target="_blank" rel="noopener">NCS Usage Policy</a>.
+  </section>
+  <div class="footer">Nhạc chỉ phát khi bạn bấm nút ▶.</div>
+</main>
+<script>
+const scenes=[
+{tag:"01 · Ý tưởng",title:"Độ cong có thể được đo",body:"Trên mặt phẳng, các đường song song có thể giữ nguyên khoảng cách. Trên mặt cong, hình học của các đường và khoảng cách có thể khác đi. Tensor độ cong Riemann là công cụ mô tả sự khác biệt đó.",note:"Ý chính: tensor độ cong cho biết hình học thay đổi ra sao khi ta di chuyển trong không gian.",svg:`<path d="M35 150 Q100 120 165 150 T295 150" fill="none" stroke="#69e1e8" stroke-width="4"/><circle cx="200" cy="105" r="65" fill="#123b58" stroke="#ffd27a" stroke-width="3"/><path d="M135 105 Q200 40 265 105" fill="none" stroke="#f39acb" stroke-width="4"/>`},
+{tag:"02 · Trực giác",title:"Mang một mũi tên đi một vòng",body:"Hãy tưởng tượng mang một vectơ (mũi tên có độ dài và hướng) đi quanh một vòng rất nhỏ trên mặt cong, luôn giữ nó song song theo quy tắc của không gian. Khi quay về điểm đầu, hướng của nó có thể đã đổi. Sự đổi hướng này phản ánh độ cong.",note:"Trên mặt phẳng, đi quanh vòng nhỏ theo cách này thì vectơ trở về hướng ban đầu.",svg:`<path d="M90 110 Q200 5 310 110 Q200 215 90 110Z" fill="none" stroke="#69e1e8" stroke-width="3"/><path d="M200 110 L250 75 M200 110 L244 55" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/><path d="M90 110 L125 85 M90 110 L128 105" stroke="#f39acb" stroke-width="4" stroke-linecap="round"/><path d="M310 110 L275 135" stroke="#69e1e8" stroke-width="2" stroke-dasharray="5 5"/><circle cx="200" cy="110" r="5" fill="#fff"/>`},
+{tag:"03 · Công thức",title:"Tensor Riemann",body:"Ký hiệu R(X,Y)Z mô tả phần thay đổi của vectơ Z khi so sánh hai cách lấy đạo hàm hiệp biến (đạo hàm có xét đến cách không gian đổi hướng) theo hai hướng X và Y. Nó đo độ cong nội tại, không phụ thuộc vào cách ta vẽ không gian ra bên ngoài.",note:"Không cần thuộc chỉ số ngay: hãy nhớ R nhận ba vectơ và trả về một vectơ.",svg:`<text x="200" y="95" fill="#69e1e8" font-size="42" font-weight="700" text-anchor="middle">R(X, Y)Z</text><path d="M95 145 H305" stroke="#ffd27a" stroke-width="2"/><text x="200" y="178" fill="#d5e3f2" font-size="14" text-anchor="middle">ba hướng vào · một vectơ ra</text>`},
+{tag:"04 · Liên hệ",title:"Từ Christoffel đến độ cong",body:"Ta đã gặp ký hiệu Christoffel Γ (các hệ số mô tả cách vectơ đổi khi di chuyển trong tọa độ). Tensor Riemann được tính từ đạo hàm của Γ và tích của hai Γ. Vì vậy, nó chứa thông tin về cách liên thông thay đổi trong không gian.",note:"Trong tọa độ: R có dạng đạo hàm của Γ cộng các tích ΓΓ (dấu và thứ tự chỉ số tùy quy ước).",svg:`<rect x="42" y="60" width="112" height="88" rx="12" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><text x="98" y="113" fill="#69e1e8" font-size="29" text-anchor="middle">Γ</text><path d="M160 104 H238 M225 93 L239 104 L225 115" stroke="#ffd27a" stroke-width="3" fill="none"/><rect x="246" y="60" width="112" height="88" rx="12" fill="#123b58" stroke="#f39acb" stroke-width="2"/><text x="302" y="113" fill="#f39acb" font-size="27" text-anchor="middle">R</text><text x="200" y="180" fill="#d5e3f2" font-size="13" text-anchor="middle">Γ thay đổi → xuất hiện độ cong</text>`},
+{tag:"05 · Ví dụ",title:"Mặt phẳng và mặt cầu",body:"Mặt phẳng Euclid có tensor độ cong bằng 0. Mặt cầu bán kính a có độ cong mặt cắt bằng 1/a²: bán kính càng lớn thì độ cong càng nhỏ. Đây là ví dụ cho thấy tensor Riemann phân biệt được các hình học.",note:"Với mặt cầu bán kính a: K = 1/a². K là độ cong Gauss trong trường hợp mặt 2 chiều.",svg:`<path d="M42 165 H170 M55 150 L155 150 M55 135 L155 135" stroke="#69e1e8" stroke-width="3" stroke-linecap="round"/><text x="105" y="190" fill="#d5e3f2" font-size="13" text-anchor="middle">Mặt phẳng: K = 0</text><circle cx="290" cy="105" r="57" fill="#123b58" stroke="#ffd27a" stroke-width="3"/><path d="M233 105 Q290 48 347 105" fill="none" stroke="#f39acb" stroke-width="3"/><text x="290" y="190" fill="#d5e3f2" font-size="13" text-anchor="middle">Mặt cầu: K = 1/a²</text>`},
+{tag:"06 · Ghi nhớ",title:"Ba điều cần nhớ",body:"1. Tensor Riemann mô tả độ cong nội tại của đa tạp có mêtric. 2. Nó được xây dựng từ liên thông Levi-Civita, thường biểu diễn qua ký hiệu Christoffel. 3. Từ nó, ta có thể rút ra tensor Ricci và độ cong vô hướng để mô tả độ cong theo cách gọn hơn.",note:"Chuỗi kiến thức: mêtric → Christoffel / liên thông → tensor độ cong Riemann.",svg:`<rect x="35" y="65" width="92" height="62" rx="10" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><text x="81" y="103" fill="#69e1e8" font-size="18" text-anchor="middle">g</text><path d="M130 96 H163 M153 87 L164 96 L153 105" stroke="#ffd27a" stroke-width="2.5" fill="none"/><rect x="168" y="65" width="92" height="62" rx="10" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><text x="214" y="103" fill="#69e1e8" font-size="18" text-anchor="middle">Γ</text><path d="M263 96 H296 M286 87 L297 96 L286 105" stroke="#ffd27a" stroke-width="2.5" fill="none"/><rect x="301" y="65" width="64" height="62" rx="10" fill="#123b58" stroke="#f39acb" stroke-width="2"/><text x="333" y="103" fill="#f39acb" font-size="18" text-anchor="middle">R</text><text x="200" y="165" fill="#d5e3f2" font-size="13" text-anchor="middle">Mêtric → liên thông → độ cong</text>`}
+];
+let index=0;const $=id=>document.getElementById(id);
+function render(){const s=scenes[index];$("sceneNo").textContent=s.tag;$("sceneTitle").textContent=s.title;$("sceneBody").textContent=s.body;$("sceneNote").textContent=s.note;$("counter").textContent=String(index+1).padStart(2,"0")+" / "+scenes.length;$("sceneVisual").innerHTML=`<svg viewBox="0 0 400 220" role="img" aria-label="${s.title}">${s.svg}</svg>`;$("dots").innerHTML=scenes.map((_,i)=>`<span class="dot ${i===index?"on":""}"></span>`).join("");$("prev").disabled=index===0;$("next").textContent=index===scenes.length-1?"Xem lại ↻":"Tiếp theo →";}
+$("prev").addEventListener("click",()=>{index=Math.max(0,index-1);render()});$("next").addEventListener("click",()=>{index=(index+1)%scenes.length;render()});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight"){index=Math.min(scenes.length-1,index+1);render()}if(e.key==="ArrowLeft"){index=Math.max(0,index-1);render()}});
+let startX=0,startY=0;const scene=$(".scene");scene.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});scene.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){index=dx<0?Math.min(scenes.length-1,index+1):Math.max(0,index-1);render()}},{passive:true});
+const audio=$("music"),toggle=$("toggle"),seek=$("seek"),clock=$("clock"),trackSelect=$("trackSelect");
+const tracks={onandon:{src:"assets/music.mp3",title:"On & On — Cartoon, Jéja feat. Daniel Levi",credit:"creditOnandon"},symbolism:{src:"assets/symbolism.mp3",title:"Symbolism — Electro-Light",credit:"creditSymbolism"}};
+function fmt(t){return Number.isFinite(t)?String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0"):"00:00"}
+trackSelect.addEventListener("change",()=>{const t=tracks[trackSelect.value],playing=!audio.paused;audio.pause();audio.src=t.src;audio.load();audio.currentTime=0;$("trackTitle").textContent=t.title;$("creditOnandon").style.display=t.credit==="creditOnandon"?"block":"none";$("creditSymbolism").style.display=t.credit==="creditSymbolism"?"block":"none";clock.textContent="00:00";seek.value=0;toggle.textContent="▶";if(playing)audio.play().then(()=>toggle.textContent="Ⅱ").catch(()=>{})});
+toggle.addEventListener("click",async()=>{if(audio.paused){try{await audio.play();toggle.textContent="Ⅱ"}catch(e){toggle.textContent="▶"}}else{audio.pause();toggle.textContent="▶"}});
+audio.addEventListener("timeupdate",()=>{clock.textContent=fmt(audio.currentTime);if(audio.duration)seek.value=Math.round(audio.currentTime/audio.duration*1000)});audio.addEventListener("ended",()=>{toggle.textContent="▶";seek.value=0});seek.addEventListener("input",()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration});
+render();
+</script>
+</body>
+</html>
