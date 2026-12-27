@@ -38,6 +38,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 li{margin:7px 0 7px 22px}
 small{color:var(--gold)}
 @media(min-width:700px){main{padding-top:42px}.card{padding:26px}}
+
+/* Trình phát nhạc và bài học dạng vuốt ngang */
+.player{background:#13243a;border:1px solid #2d4967;border-radius:16px;padding:12px;margin:14px 0 18px}
+.playerrow{display:flex;align-items:center;gap:11px}
+.play{border:0;border-radius:50%;width:42px;height:42px;background:var(--cyan);color:#06111d;font-size:17px;font-weight:900;cursor:pointer;flex:none}
+.track{min-width:0;flex:1}.track strong{display:block;font-size:13px}.track small{color:var(--muted);font-size:11px}
+.time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--cyan);margin:10px 0 0}
+.player select{width:100%;margin-top:5px;padding:9px 10px;border-radius:9px;border:1px solid #3b5a79;background:#0c1929;color:var(--ink);font:inherit}
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 14px;overscroll-behavior-x:contain;scrollbar-color:var(--cyan) #10243a}
+.deck>.card{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0;max-height:none;overflow-y:auto}
+.slide-controls{display:flex;align-items:center;gap:10px;margin:8px 0 20px}
+.slide-controls button{flex:1;border-radius:12px;font-weight:700}
+.slide-count{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:700px){.deck>.card{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -45,6 +61,22 @@ small{color:var(--gold)}
 <div class="eyebrow">Hình học Riemann · Bài nền tảng</div>
 <h1>Đa tạp là gì?</h1>
 <p class="lead">Một không gian có thể cong, xoắn hoặc có hình dạng rất phức tạp trên toàn cục, nhưng nếu nhìn đủ gần, mỗi vùng nhỏ của nó vẫn giống một không gian Euclid quen thuộc.</p>
+
+<section class="player" aria-label="Trình phát nhạc">
+  <div class="playerrow">
+    <button class="play" id="toggle" aria-label="Phát nhạc">▶</button>
+    <div class="track"><strong id="trackTitle">On &amp; On — Cartoon, Jéja feat. Daniel Levi</strong><small id="trackSubtitle">NCS Release · Nhạc nền bài học</small></div>
+    <div class="time" id="clock">00:00</div>
+  </div>
+  <label for="trackSelect" style="display:block;margin-top:10px;color:var(--muted);font-size:12px">Chọn bài nhạc</label>
+  <select id="trackSelect" aria-label="Chọn bài nhạc">
+    <option value="onandon">On &amp; On — Cartoon, Jéja</option>
+    <option value="symbolism">Symbolism — Electro-Light</option>
+  </select>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua nhạc">
+  <audio id="music" preload="metadata" src="assets/music.mp3"></audio>
+</section>
+
 
 <section class="card">
 <span class="tag">Ý tưởng cốt lõi</span>
@@ -156,6 +188,15 @@ small{color:var(--gold)}
 <h2>Tóm tắt</h2>
 <p>Đa tạp là một không gian có thể phức tạp trên toàn cục nhưng trông giống ℝⁿ khi nhìn đủ gần. Số n là chiều của đa tạp. Biểu đồ tọa độ giúp mô tả từng vùng; atlas ghép các biểu đồ lại. Khi bổ sung cấu trúc khả vi, ta có thể làm giải tích trên đa tạp; khi bổ sung mêtric Riemann, ta có thể đo độ dài và góc.</p>
 </section>
+
+<section class="card">
+<h2>Music credits</h2>
+<div id="creditOnandon">Song: Cartoon, Jéja - On &amp; On (feat. Daniel Levi) [NCS Release]<br>Music provided by NoCopyrightSounds<br>Free Download/Stream: <a href="https://ncs.io/onandon" target="_blank" rel="noopener">https://ncs.io/onandon</a></div>
+<div id="creditSymbolism" style="display:none;margin-top:10px">Song: Electro-Light - Symbolism [NCS Release]<br>Music provided by NoCopyrightSounds<br>Free Download/Stream: <a href="https://ncs.io/symbolism" target="_blank" rel="noopener">https://ncs.io/symbolism</a></div>
+<p class="caption">NCS cho phép dùng trong nội dung của nhà sáng tạo độc lập khi ghi công; một số mục đích thương mại có thể cần giấy phép riêng. <a href="https://ncs.io/usage-policy" target="_blank" rel="noopener">NCS Usage Policy</a>.</p>
+</section>
+
+<div class="slide-controls"><button type="button" id="slidePrev">← Trước</button><span class="slide-count" id="slideCount">01 / 09</span><button type="button" id="slideNext">Tiếp theo →</button></div>
 <nav class="nav"><a href="index.html">← Mục lục</a><a href="metric-riemann.html">Bài Mêtric →</a><a href="duong-trac-dia.html">Bài Đường trắc địa →</a></nav>
 </main>
 <script>
@@ -165,6 +206,33 @@ sphere:'<strong>Mặt cầu S² — 2 chiều.</strong><br>Quanh mỗi điểm, 
 torus:'<strong>Mặt xuyến — 2 chiều.</strong><br>Bề mặt hình bánh vòng cần hai tọa độ khi nhìn cục bộ. Hình dạng toàn cục khác mặt cầu, nhưng mỗi vùng nhỏ vẫn giống một mảnh của ℝ².',
 line:'<strong>Đường thẳng ℝ — 1 chiều.</strong><br>Bản thân ℝ là ví dụ cơ bản nhất: quanh mỗi điểm, một khoảng mở vẫn là một khoảng mở trong ℝ.'
 };
+
+const deck=document.createElement('div');deck.className='deck';deck.id='lessonDeck';
+const lessonCards=[...document.querySelectorAll('main>section.card')];
+lessonCards.forEach(card=>deck.appendChild(card));
+const firstCard=document.querySelector('main>.player');
+firstCard.insertAdjacentElement('afterend',deck);
+const slideCount=document.getElementById('slideCount');
+const prevSlide=document.getElementById('slidePrev'),nextSlide=document.getElementById('slideNext');
+function currentSlide(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function updateSlides(){const i=currentSlide();slideCount.textContent=String(i+1).padStart(2,'0')+' / '+String(lessonCards.length).padStart(2,'0');prevSlide.disabled=i===0;nextSlide.textContent=i===lessonCards.length-1?'Xem lại ↻':'Tiếp theo →'}
+function goSlide(i){deck.scrollTo({left:Math.max(0,Math.min(lessonCards.length-1,i))*deck.clientWidth,behavior:'smooth'})}
+prevSlide.addEventListener('click',()=>goSlide(currentSlide()-1));
+nextSlide.addEventListener('click',()=>goSlide(currentSlide()===lessonCards.length-1?0:currentSlide()+1));
+deck.addEventListener('scroll',()=>{window.requestAnimationFrame(updateSlides)},{passive:true});
+window.addEventListener('resize',()=>goSlide(currentSlide()));
+document.addEventListener('keydown',e=>{const t=e.target,tag=t&&t.tagName?t.tagName.toLowerCase():'';if(tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable))return;if(e.key==='ArrowRight'){e.preventDefault();goSlide(currentSlide()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();goSlide(currentSlide()-1)}});
+updateSlides();
+
+const audio=document.getElementById('music'),toggle=document.getElementById('toggle'),seek=document.getElementById('seek'),clock=document.getElementById('clock'),trackSelect=document.getElementById('trackSelect');
+const tracks={onandon:{src:'assets/music.mp3',title:'On & On — Cartoon, Jéja feat. Daniel Levi',credit:'creditOnandon'},symbolism:{src:'assets/symbolism.mp3',title:'Symbolism — Electro-Light',credit:'creditSymbolism'}};
+const fmt=t=>Number.isFinite(t)?String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0'):'00:00';
+trackSelect.addEventListener('change',()=>{const track=tracks[trackSelect.value],playing=!audio.paused;audio.pause();audio.src=track.src;audio.load();audio.currentTime=0;document.getElementById('trackTitle').textContent=track.title;document.getElementById('creditOnandon').style.display=track.credit==='creditOnandon'?'block':'none';document.getElementById('creditSymbolism').style.display=track.credit==='creditSymbolism'?'block':'none';clock.textContent='00:00';seek.value=0;toggle.textContent='▶';if(playing)audio.play().then(()=>toggle.textContent='Ⅱ').catch(()=>{});});
+toggle.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();toggle.textContent='Ⅱ'}catch(e){toggle.textContent='▶'}}else{audio.pause();toggle.textContent='▶'}});
+audio.addEventListener('timeupdate',()=>{clock.textContent=fmt(audio.currentTime);if(audio.duration)seek.value=Math.round(audio.currentTime/audio.duration*1000)});
+audio.addEventListener('ended',()=>{toggle.textContent='▶';seek.value=0});
+seek.addEventListener('input',()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration});
+
 document.querySelectorAll('[data-example]').forEach(button=>{
  button.addEventListener('click',()=>{
   document.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
