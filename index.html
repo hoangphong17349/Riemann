@@ -1,176 +1,34 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hình học Riemann 02 — Đường trắc địa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hình học Riemann — Mục lục</title>
 <style>
-:root{--bg:#07111f;--panel:#101f32;--ink:#edf5ff;--muted:#a8bad0;--cyan:#69e1e8;--gold:#ffd27a;--pink:#f39acb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#183456 0,#07111f 55%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-.shell{width:min(100%,560px);min-height:100vh;margin:auto;padding:18px 16px 34px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800}
-.counter{color:var(--muted);font-size:13px}
-h1{font-size:clamp(27px,7vw,40px);line-height:1.08;margin:8px 0 6px}
-.sub{color:var(--muted);margin:0 0 18px}
-.player{background:#13243a;border:1px solid #2d4967;border-radius:16px;padding:12px;margin:14px 0 18px}
-.playerrow{display:flex;align-items:center;gap:11px}
-.play{border:0;border-radius:50%;width:42px;height:42px;background:var(--cyan);color:#06111d;font-size:17px;font-weight:900;cursor:pointer;flex:none}
-.track{min-width:0;flex:1}.track strong{display:block;font-size:13px}.track small{color:var(--muted);font-size:11px}
-.time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--cyan);margin:10px 0 0}
-.scene{background:linear-gradient(155deg,#13263e,#0d1a2b);border:1px solid #29425e;border-radius:24px;padding:19px;min-height:490px;display:flex;flex-direction:column}
-.sceneNo{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-h2{font-size:25px;line-height:1.16;margin:9px 0 12px}
-.visual{height:210px;border-radius:17px;background:radial-gradient(circle at 50% 45%,#1e4363,#0b1727 72%);display:grid;place-items:center;overflow:hidden;margin:2px 0 16px}
-svg{width:100%;height:100%}.bodycopy{color:#d5e3f2;font-size:15px}.bodycopy strong{color:white}
-.note{border-left:3px solid var(--cyan);padding:9px 12px;margin-top:12px;background:#122b40;border-radius:0 10px 10px 0;color:#d9edf5;font-size:13px}
-.nav{display:flex;align-items:center;gap:10px;margin-top:15px}
-.nav button{flex:1;border:1px solid #3b5a79;background:#142a42;color:var(--ink);padding:12px;border-radius:12px;font-weight:700;cursor:pointer}
-.nav button.primary{background:var(--cyan);color:#06111d;border-color:var(--cyan)}
-.dots{display:flex;justify-content:center;gap:6px;margin:14px 0}
-.dot{width:6px;height:6px;border-radius:50%;background:#39516b}.dot.on{background:var(--cyan);width:20px;border-radius:5px}
-.credits{margin-top:18px;padding:14px;border:1px solid #29425e;border-radius:16px;background:#0c1929;color:var(--muted);font-size:12px}
-.credits strong{color:var(--ink)}a{color:var(--cyan)}
-.footer{font-size:11px;color:#8297af;text-align:center;margin-top:14px}
-@media(min-width:560px){.shell{padding-top:26px}.scene{min-height:530px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;padding:40px 16px;background:radial-gradient(circle at 50% 0,#17305a,#07101f 65%);color:#eef4ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:600px;margin:0 auto}
+h1{font-size:2rem;margin-bottom:8px}
+p{color:#b8c8df;margin-bottom:28px;line-height:1.5}
+ul{list-style:none;display:grid;gap:14px}
+a{display:block;padding:18px 20px;border:1px solid #35557c;border-radius:18px;background:#12233d;color:inherit;text-decoration:none}
+a:hover,a:focus-visible{border-color:#69e1e8}
+small,strong,span{display:block}
+small{color:#ffd27a;font-weight:700;margin-bottom:4px}
+strong{font-size:1.25rem;margin-bottom:4px}
+span{color:#b8c8df}
 </style>
 </head>
 <body>
-<main class="shell">
-  <div class="top"><div class="kicker">Riemannian geometry · Bài 02</div><div class="counter" id="counter">01 / 10</div></div>
-  <h1>Đường trắc địa</h1>
-  <p class="sub">Khi “đường thẳng” được mở rộng lên những mặt cong.</p>
-
-  <section class="player" aria-label="Trình phát nhạc">
-    <div class="playerrow">
-      <button class="play" id="toggle" aria-label="Phát nhạc">▶</button>
-      <div class="track">
-        <strong id="trackTitle">On &amp; On — Cartoon, Jéja feat. Daniel Levi</strong>
-        <small id="trackSubtitle">NCS Release · Nhạc nền bài học</small>
-      </div>
-      <div class="time" id="clock">00:00</div>
-    </div>
-    <label for="trackSelect" style="display:block;margin-top:10px;color:var(--muted);font-size:12px">Chọn bài nhạc</label>
-    <select id="trackSelect" aria-label="Chọn bài nhạc" style="width:100%;margin-top:5px;padding:9px 10px;border-radius:9px;border:1px solid #3b5a79;background:#0c1929;color:var(--ink);font:inherit">
-      <option value="onandon">On &amp; On — Cartoon, Jéja</option>
-      <option value="symbolism">Symbolism — Electro-Light</option>
-    </select>
-    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua nhạc">
-    <audio id="music" preload="metadata">
-      <source src="assets/music.mp3" type="audio/mpeg">
-    </audio>
-  </section>
-
-  <section class="scene">
-    <div class="sceneNo" id="sceneNo">01 · Trực giác</div>
-    <h2 id="title">Đường nào là “thẳng nhất”?</h2>
-    <div class="visual" id="visual">
-      <svg viewBox="0 0 400 220" role="img" aria-label="Hai đường đi trên mặt phẳng">
-        <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#69e1e8"/><stop offset="1" stop-color="#f39acb"/></linearGradient></defs>
-        <path d="M55 165 Q200 5 345 165" fill="none" stroke="#f39acb" stroke-width="5" stroke-linecap="round"/>
-        <path d="M55 165 L345 165" fill="none" stroke="#69e1e8" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="55" cy="165" r="7" fill="#ffd27a"/><circle cx="345" cy="165" r="7" fill="#ffd27a"/>
-        <text x="200" y="194" text-anchor="middle" fill="#d7e8f7" font-size="13">Hai điểm đầu–cuối giống nhau</text>
-      </svg>
-    </div>
-    <div class="bodycopy" id="bodycopy">Trên mặt phẳng, đoạn thẳng là đường ngắn nhất nối hai điểm. Nhưng trên mặt cong, khái niệm “thẳng” cần được định nghĩa lại.</div>
-    <div class="note" id="note">Ý tưởng cốt lõi: đường trắc địa là phiên bản của đường thẳng trong hình học trên mặt cong.</div>
-    <div id="extraLink" style="display:none;margin-top:12px">
-      <a href="giai-thich-duong-trac-dia-toan-cuc.html" style="display:block;padding:11px 13px;border:1px solid #42617e;border-radius:12px;background:#142a42;color:#69e1e8;text-decoration:none;font-weight:700;font-size:13px">
-        Giải thích thêm: Vì sao đường trắc địa không phải lúc nào cũng ngắn nhất? →
-      </a>
-    </div>
-  </section>
-  <div class="dots" id="dots"></div>
-  <div class="nav"><button id="prev">← Trước</button><button class="primary" id="next">Tiếp theo →</button></div>
-
-  <section class="credits">
-    <strong>Music credits</strong><br>
-    <div id="creditOnandon">
-      Song: Cartoon, Jéja - On &amp; On (feat. Daniel Levi) [NCS Release]<br>
-      Music provided by NoCopyrightSounds<br>
-      Free Download/Stream: <a href="https://ncs.io/onandon" target="_blank" rel="noopener">https://ncs.io/onandon</a>
-    </div>
-    <div id="creditSymbolism" style="display:none;margin-top:10px">
-      Song: Electro-Light - Symbolism [NCS Release]<br>
-      Music provided by NoCopyrightSounds<br>
-      Free Download/Stream: <a href="https://ncs.io/symbolism" target="_blank" rel="noopener">https://ncs.io/symbolism</a>
-    </div>
-    <br><strong>Ghi chú giấy phép:</strong> NCS cho phép dùng miễn phí trong video/livestream của nhà sáng tạo độc lập khi ghi công. Các hình thức khác (ví dụ ứng dụng, game, phim hoặc sản phẩm thương mại) có thể cần giấy phép riêng. Xem <a href="https://ncs.io/usage-policy" target="_blank" rel="noopener">NCS Usage Policy</a>.
-  </section>
-  <div class="footer">Nhạc chỉ phát khi bạn bấm nút ▶. File HTML này chứa sẵn dữ liệu MP3.</div>
+<main>
+  <h1>Hình học Riemann</h1>
+  <p>Các bài học ngắn, nên xem theo thứ tự.</p>
+  <ul>
+    <li><a href="metric-riemann.html"><small>Bài 01</small><strong>Mêtric</strong><span>Thước đo của hình học</span></a></li>
+    <li><a href="duong-trac-dia.html"><small>Bài 02</small><strong>Đường trắc địa</strong><span>“Đường thẳng” trên mặt cong</span></a></li>
+    <li><a href="christoffel-riemann.html"><small>Bài 03</small><strong>Ký hiệu Christoffel</strong><span>Khi mũi tên tọa độ đổi hướng</span></a></li>
+    <li><a href="giai-thich-duong-trac-dia-toan-cuc.html"><small>Đọc thêm</small><strong>Đường tròn lớn</strong><span>Giải thích bổ sung cho bài 02</span></a></li>
+  </ul>
 </main>
-<script>
-const scenes = [
-{tag:"01 · Trực giác",title:"Đường nào là “thẳng nhất”?",body:"Trên mặt phẳng, đoạn thẳng là đường ngắn nhất nối hai điểm. Nhưng trên mặt cong, khái niệm “thẳng” cần được định nghĩa lại.",note:"Ý tưởng cốt lõi: đường trắc địa là phiên bản của đường thẳng trong hình học trên mặt cong.",svg:`<path d="M55 165 Q200 5 345 165" fill="none" stroke="#f39acb" stroke-width="5" stroke-linecap="round"/><path d="M55 165 L345 165" fill="none" stroke="#69e1e8" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="165" r="7" fill="#ffd27a"/><circle cx="345" cy="165" r="7" fill="#ffd27a"/><text x="200" y="194" text-anchor="middle" fill="#d7e8f7" font-size="13">Cùng điểm đầu và điểm cuối</text>`},
-{tag:"02 · Mặt phẳng",title:"Trên mặt phẳng: đường thẳng",body:"Trong hình học Euclid, đường thẳng là đường trắc địa. Với hai điểm bất kỳ, đoạn thẳng nối chúng có độ dài nhỏ nhất.",note:"Metric (độ đo khoảng cách) trên mặt phẳng: ds² = dx² + dy².",svg:`<path d="M50 170 L350 55" stroke="#69e1e8" stroke-width="5" stroke-linecap="round"/><path d="M50 170 Q190 20 350 55" stroke="#f39acb" stroke-width="3" stroke-dasharray="7 7" fill="none"/><circle cx="50" cy="170" r="7" fill="#ffd27a"/><circle cx="350" cy="55" r="7" fill="#ffd27a"/>`},
-{tag:"03 · Mặt cầu",title:"Trên mặt cầu: vòng tròn lớn",body:"Trên hình cầu, đường trắc địa là cung của vòng tròn lớn. Vòng tròn lớn có tâm trùng với tâm hình cầu, như xích đạo hoặc các kinh tuyến.",note:"Đường bay ngắn giữa hai điểm trên Trái Đất thường gần với cung vòng tròn lớn.",svg:`<circle cx="200" cy="110" r="82" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><ellipse cx="200" cy="110" rx="82" ry="27" fill="none" stroke="#496b87" stroke-width="1.5"/><path d="M200 28 C120 72 120 148 200 192 C280 148 280 72 200 28" fill="none" stroke="#496b87" stroke-width="1.5"/><path d="M118 110 Q200 25 282 110" fill="none" stroke="#ffd27a" stroke-width="4"/><circle cx="118" cy="110" r="5" fill="#f39acb"/><circle cx="282" cy="110" r="5" fill="#f39acb"/>`},
-{tag:"04 · Phân biệt",title:"Không phải mọi vòng tròn đều là trắc địa",body:"Các đường vĩ tuyến (trừ xích đạo) là những vòng tròn nhỏ. Chúng không phải đường trắc địa trên mặt cầu. Kinh tuyến, nếu xét từng nửa đường nối hai cực, là đường trắc địa.",note:"Một đường cong trông có vẻ “thẳng” trên bản đồ phẳng chưa chắc là trắc địa trên mặt cầu.",svg:`<circle cx="200" cy="110" r="82" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><ellipse cx="200" cy="110" rx="82" ry="18" fill="none" stroke="#f39acb" stroke-width="4"/><ellipse cx="200" cy="110" rx="82" ry="43" fill="none" stroke="#496b87" stroke-width="2"/><path d="M200 28 C145 75 145 145 200 192 C255 145 255 75 200 28" fill="none" stroke="#ffd27a" stroke-width="3"/>`},
-{tag:"05 · Tính chất",title:"Đường trắc địa là đường “thẳng tại chỗ”",body:"Một cách hình dung: nếu chỉ nhìn trong một vùng rất nhỏ quanh một điểm, đường trắc địa không tự bẻ cong trong mặt đó. Đây là tính chất cục bộ (được xét tại từng vùng rất nhỏ).",note:"Cục bộ không đồng nghĩa với ngắn nhất trên toàn bộ mặt.",svg:`<path d="M40 165 Q200 15 360 165" stroke="#315777" stroke-width="2" fill="none"/><path d="M90 137 Q200 58 310 137" stroke="#69e1e8" stroke-width="4" fill="none"/><circle cx="200" cy="82" r="7" fill="#ffd27a"/><path d="M150 82 L250 82" stroke="#f39acb" stroke-width="2" stroke-dasharray="5 5"/><text x="200" y="190" fill="#d7e8f7" font-size="13" text-anchor="middle">Xét trong lân cận rất nhỏ</text>`},
-{tag:"06 · Độ dài",title:"Metric quyết định độ dài",body:"Cho metric (công thức đo độ dài) ds² = gᵢⱼ dxⁱ dxʲ. Độ dài một đường cong được tính bằng cách cộng các đoạn vi phân ds dọc theo đường.",note:"L = ∫ ds. Thay metric khác thì độ dài và đường trắc địa có thể thay đổi.",svg:`<path d="M45 155 C110 30 280 30 355 155" fill="none" stroke="#69e1e8" stroke-width="4"/><path d="M45 155 L355 155" stroke="#f39acb" stroke-width="2" stroke-dasharray="6 6"/><path d="M150 76 L160 91 M160 91 L172 83" stroke="#ffd27a" stroke-width="3" fill="none"/><text x="200" y="190" fill="#d7e8f7" font-size="16" text-anchor="middle">L = ∫ ds</text>`},
-{tag:"07 · Nguyên lý",title:"Nguyên lý biến phân",body:"Đường trắc địa có thể được tìm bằng cách xét những đường cong lân cận và yêu cầu độ dài (hoặc năng lượng phù hợp) không đổi ở bậc một khi ta biến dạng đường.",note:"Biến phân (thay đổi rất nhỏ của một hàm hoặc đường cong) là công cụ dẫn tới phương trình trắc địa.",svg:`<path d="M55 160 Q200 35 345 160" fill="none" stroke="#69e1e8" stroke-width="4"/><path d="M55 160 C130 40 260 205 345 160" fill="none" stroke="#f39acb" stroke-width="2" stroke-dasharray="6 6"/><circle cx="55" cy="160" r="6" fill="#ffd27a"/><circle cx="345" cy="160" r="6" fill="#ffd27a"/><text x="200" y="198" fill="#d7e8f7" font-size="13" text-anchor="middle">So sánh các đường lân cận</text>`},
-{tag:"08 · Phương trình",title:"Phương trình trắc địa",body:"Trong tọa độ tổng quát, đường trắc địa thỏa mãn: d²xᵏ/ds² + Γᵏᵢⱼ (dxⁱ/ds)(dxʲ/ds) = 0. Γ là ký hiệu Christoffel, được tính từ metric và mô tả ảnh hưởng của hình học tọa độ.",note:"Đây là dạng phương trình khi tham số hóa theo độ dài cung (tham số đo khoảng cách dọc đường).",svg:`<text x="200" y="82" text-anchor="middle" fill="#69e1e8" font-size="22" font-weight="700">d²xᵏ</text><path d="M135 91 H265" stroke="#69e1e8" stroke-width="2"/><text x="200" y="117" text-anchor="middle" fill="#69e1e8" font-size="18">ds²</text><text x="200" y="151" text-anchor="middle" fill="#ffd27a" font-size="21">+ Γᵏᵢⱼ (dxⁱ/ds)(dxʲ/ds) = 0</text>`},
-{tag:"09 · Toàn cục",title:"Có thể có nhiều đường trắc địa",body:"Trên mặt cầu, hai điểm đối cực có vô số nửa vòng tròn lớn nối chúng. Vì vậy, đường trắc địa không nhất thiết là duy nhất giữa hai điểm.",note:"Đường trắc địa là khái niệm cục bộ; tính ngắn nhất toàn cục cần xét riêng.",svg:`<circle cx="200" cy="110" r="82" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><path d="M200 28 C120 70 120 150 200 192 C280 150 280 70 200 28" fill="none" stroke="#ffd27a" stroke-width="3"/><path d="M200 28 C280 70 280 150 200 192 C120 150 120 70 200 28" fill="none" stroke="#f39acb" stroke-width="3"/><circle cx="200" cy="28" r="6" fill="#fff"/><circle cx="200" cy="192" r="6" fill="#fff"/>`},
-{tag:"10 · Tổng kết",title:"Ghi nhớ ba ý",body:"1. Đường trắc địa là phiên bản của đường thẳng trên không gian cong. 2. Metric quyết định cách đo độ dài. 3. Phương trình trắc địa mô tả đường đi phù hợp với hình học được xác định bởi metric.",note:"Bài tiếp theo có thể đi sâu vào cách tính Γᵏᵢⱼ từ metric và giải phương trình trắc địa.",svg:`<circle cx="200" cy="110" r="78" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><path d="M122 110 Q200 25 278 110" fill="none" stroke="#ffd27a" stroke-width="4"/><path d="M200 32 V188 M122 110 H278" stroke="#426784" stroke-width="1.5"/><circle cx="200" cy="110" r="5" fill="#f39acb"/><text x="200" y="207" fill="#d7e8f7" font-size="12" text-anchor="middle">Hình học quyết định đường đi</text>`}
-];
-let index=0;
-const $=id=>document.getElementById(id);
-function render(){
- const s=scenes[index];
- $("sceneNo").textContent=s.tag;$("title").textContent=s.title;$("bodycopy").textContent=s.body;$("note").textContent=s.note;
- $("extraLink").style.display = index===2 ? "block" : "none";
- $("counter").textContent=String(index+1).padStart(2,"0")+" / 10";
- $("visual").innerHTML=`<svg viewBox="0 0 400 220" role="img" aria-label="${s.title}">${s.svg}</svg>`;
- $("dots").innerHTML=scenes.map((_,i)=>`<span class="dot ${i===index?"on":""}"></span>`).join("");
- $("prev").disabled=index===0;$("next").textContent=index===9?"Xem lại ↻":"Tiếp theo →";
-}
-$("prev").addEventListener("click",()=>{index=Math.max(0,index-1);render()});
-$("next").addEventListener("click",()=>{index=(index+1)%scenes.length;render()});
-const audio=$("music"),toggle=$("toggle"),seek=$("seek"),clock=$("clock"),trackSelect=$("trackSelect");
-const trackTitle=$("trackTitle"),trackSubtitle=$("trackSubtitle");
-const tracks={
- onandon:{src:"assets/music.mp3",title:"On & On — Cartoon, Jéja feat. Daniel Levi",subtitle:"NCS Release · Nhạc nền bài học",credit:"creditOnandon"},
- symbolism:{src:"assets/symbolism.mp3",title:"Symbolism — Electro-Light",subtitle:"NCS Release · Nhạc nền bài học",credit:"creditSymbolism"}
-};
-function fmt(t){if(!Number.isFinite(t))return"00:00";return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")}
-trackSelect.addEventListener("change",()=>{
- const track=tracks[trackSelect.value];
- const wasPlaying=!audio.paused;
- audio.pause();audio.src=track.src;audio.load();audio.currentTime=0;
- trackTitle.textContent=track.title;trackSubtitle.textContent=track.subtitle;
- $("creditOnandon").style.display=track.credit==="creditOnandon"?"block":"none";
- $("creditSymbolism").style.display=track.credit==="creditSymbolism"?"block":"none";
- clock.textContent="00:00";seek.value=0;toggle.textContent="▶";toggle.setAttribute("aria-label","Phát nhạc");
- if(wasPlaying)audio.play().then(()=>{toggle.textContent="Ⅱ";toggle.setAttribute("aria-label","Tạm dừng nhạc")}).catch(()=>{});
-});
-toggle.addEventListener("click",async()=>{
- if(audio.paused){try{await audio.play();toggle.textContent="Ⅱ";toggle.setAttribute("aria-label","Tạm dừng nhạc")}catch(e){toggle.textContent="▶";}}
- else{audio.pause();toggle.textContent="▶";toggle.setAttribute("aria-label","Phát nhạc")}
-});
-audio.addEventListener("timeupdate",()=>{clock.textContent=fmt(audio.currentTime);if(audio.duration)seek.value=Math.round(audio.currentTime/audio.duration*1000)});
-audio.addEventListener("ended",()=>{toggle.textContent="▶";seek.value=0});
-seek.addEventListener("input",()=>{if(audio.duration)audio.currentTime=(seek.value/1000)*audio.duration});
-
-// Điều hướng bằng phím mũi tên trên laptop/desktop.
-document.addEventListener("keydown",(event)=>{
-  const target = event.target;
-  const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
-  const editing = tag === "input" || tag === "textarea" || tag === "select" ||
-                  (target && target.isContentEditable);
-  if (editing) return;
-
-  if (event.key === "ArrowRight") {
-    event.preventDefault();
-    index = Math.min(scenes.length - 1, index + 1);
-    render();
-  } else if (event.key === "ArrowLeft") {
-    event.preventDefault();
-    index = Math.max(0, index - 1);
-    render();
-  }
-});
-render();
-</script>
 </body>
 </html>
