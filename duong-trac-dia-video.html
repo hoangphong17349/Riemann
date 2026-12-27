@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b20">
+<title>Đường trắc địa — Video bài học</title>
+<style>
+:root{--ink:#f5f1e6;--gold:#ffc857;--ice:#8fd3ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#03040a;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+.phone{position:relative;height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));aspect-ratio:9/16;overflow:hidden;background:#0a0d1f;border-radius:clamp(0px,2vw,22px);box-shadow:0 0 80px rgba(80,100,255,.25);user-select:none;-webkit-user-select:none;touch-action:pan-y;--u:3.6px}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 34% 8%,#cfd8ff,transparent),radial-gradient(1.4px 1.4px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 82% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 46%,#cfd8ff,transparent),radial-gradient(1px 1px at 70% 40%,#fff,transparent),radial-gradient(1.3px 1.3px at 90% 55%,#fff,transparent),radial-gradient(1px 1px at 8% 70%,#fff,transparent),radial-gradient(1.2px 1.2px at 48% 66%,#cfd8ff,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+.track{position:absolute;inset:0;display:flex;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.slide{flex:0 0 100%;height:100%;position:relative;display:flex;flex-direction:column;padding-top:calc(var(--u)*9);background:var(--bg)}
+.scene{flex:0 0 44%;display:flex;align-items:center;justify-content:center;padding:0 calc(var(--u)*3)}
+.scene svg{width:100%;height:100%;overflow:visible}
+.cap{flex:1;padding:calc(var(--u)*2) calc(var(--u)*6) calc(var(--u)*9)}
+.cap>*{opacity:0}
+.slide.active .cap>*{animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
+.slide.active .cap>:nth-child(1){animation-delay:.15s}
+.slide.active .cap>:nth-child(2){animation-delay:.35s}
+.slide.active .cap>:nth-child(3){animation-delay:.8s}
+.tag{font-size:calc(var(--u)*2.9);letter-spacing:.18em;color:var(--gold);font-weight:700;margin-bottom:calc(var(--u)*2)}
+h2{font-size:calc(var(--u)*6.1);line-height:1.15;margin-bottom:calc(var(--u)*2.6);font-weight:800}
+.cap p{font-size:calc(var(--u)*3.75);line-height:1.48;color:#dfe3f5}
+.cap p b{color:var(--gold);font-weight:700}
+.bars{position:absolute;top:calc(var(--u)*3);left:calc(var(--u)*3);right:calc(var(--u)*3);display:flex;gap:calc(var(--u)*1);z-index:5;pointer-events:none}
+.bar{flex:1;height:3px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.mute{position:absolute;top:calc(var(--u)*6);right:calc(var(--u)*3);z-index:6;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:calc(var(--u)*1.2) calc(var(--u)*3);font-size:calc(var(--u)*3);cursor:pointer}
+.hint{position:absolute;bottom:calc(var(--u)*4);left:0;right:0;text-align:center;font-size:calc(var(--u)*3);color:rgba(255,255,255,.7);z-index:4;pointer-events:none}
+.start{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 50% 35%,#1a2160,#05061a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--u)*8);gap:calc(var(--u)*4)}
+.start .orb{width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc857 50%,#d9822b);box-shadow:0 0 60px rgba(255,200,87,.6);animation:bob 2.4s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*7);font-weight:800;color:#3a2400}
+.start h1{font-size:calc(var(--u)*8.1);line-height:1.1}
+.start p{font-size:calc(var(--u)*3.6);color:#b9c1ee;line-height:1.5}
+.start button{margin-top:calc(var(--u)*3);background:var(--gold);color:#201400;font-weight:800;border:0;border-radius:99px;padding:calc(var(--u)*3.4) calc(var(--u)*9);font-size:calc(var(--u)*4.4);cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.fi{opacity:0}.dr{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.pp{opacity:0;transform-box:fill-box;transform-origin:center}
+.slide.active .fi{animation:rise .8s both;animation-delay:var(--dl,0s)}
+.slide.active .dr{animation:draw 1.2s ease both;animation-delay:var(--dl,0s)}
+.slide.active .pp{animation:pop .5s both;animation-delay:var(--dl,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.25)}to{opacity:1;transform:scale(1)}}
+svg text{font-family:inherit}
+@media(max-height:620px){.cap p{font-size:calc(var(--u)*3.35)}h2{font-size:calc(var(--u)*5.6)}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+<div class="stars"></div>
+<div class="bars" id="bars"></div>
+<button class="mute" id="mute">Nhạc: bật</button>
+<audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
+<div class="track" id="track">
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(20,40,90,.55),rgba(5,6,26,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<path d="M35 220 Q180 20 325 220" fill="none" stroke="#536a91" stroke-width="2" stroke-dasharray="5 7"/>
+<path class="dr" pathLength="1" d="M35 220 Q180 20 325 220" fill="none" stroke="#ffc857" stroke-width="7" stroke-linecap="round"/>
+<circle class="pp" cx="35" cy="220" r="7" fill="#8fd3ff" style="--dl:.8s"/><circle class="pp" cx="325" cy="220" r="7" fill="#8fd3ff" style="--dl:1.4s"/>
+<text class="fi" x="180" y="70" fill="#fff" font-size="20" text-anchor="middle" font-weight="800" style="--dl:1.5s">Đường “thẳng”</text>
+<text class="fi" x="180" y="260" fill="#ffc857" font-size="17" text-anchor="middle" style="--dl:2s">trên không gian cong</text>
+</svg></div>
+<div class="cap"><div class="tag">01 · Ý TƯỞNG</div><h2>Đường trắc địa là gì?</h2><p>Trong mặt phẳng, vật đi thẳng theo đường thẳng. Trên mặt cong, đường trắc địa là cách khái quát của “đường thẳng”: hướng đi không tự bẻ cong theo hình học của bề mặt.</p></div>
+</section>
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(10,50,70,.55),rgba(5,8,26,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<defs><radialGradient id="sphere"><stop stop-color="#3a6bb8"/><stop offset="1" stop-color="#091b3c"/></radialGradient></defs>
+<circle cx="180" cy="135" r="100" fill="url(#sphere)" stroke="#8fd3ff" stroke-width="2"/>
+<ellipse cx="180" cy="135" rx="100" ry="36" fill="none" stroke="#8fd3ff" stroke-opacity=".5"/>
+<ellipse cx="180" cy="135" rx="43" ry="100" fill="none" stroke="#8fd3ff" stroke-opacity=".35"/>
+<path class="dr" pathLength="1" d="M180 35 C100 80 100 190 180 235 C260 190 260 80 180 35" fill="none" stroke="#ffc857" stroke-width="5"/>
+<circle cx="180" cy="35" r="6" fill="#fff"/><circle cx="180" cy="235" r="6" fill="#fff"/>
+<text class="fi" x="180" y="278" text-anchor="middle" fill="#dfe3f5" font-size="15" style="--dl:1s">Cung của đường tròn lớn</text>
+</svg></div>
+<div class="cap"><div class="tag">02 · MẶT CẦU</div><h2>Trên quả cầu, nó là cung lớn</h2><p>Trên mặt cầu, đường trắc địa nằm trên <b>đường tròn lớn</b> (đường tròn tạo bởi mặt phẳng đi qua tâm quả cầu). Ví dụ: xích đạo là một đường tròn lớn.</p></div>
+</section>
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(60,35,20,.5),rgba(8,8,24,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<path d="M35 220 Q180 35 325 220" fill="none" stroke="#ffc857" stroke-width="6"/>
+<path d="M35 220 C120 245 240 245 325 220" fill="none" stroke="#f39acb" stroke-width="4" stroke-dasharray="7 6"/>
+<circle cx="35" cy="220" r="6" fill="#fff"/><circle cx="325" cy="220" r="6" fill="#fff"/>
+<text class="fi" x="180" y="70" text-anchor="middle" fill="#ffc857" font-size="17" font-weight="800" style="--dl:.5s">Đường trắc địa</text>
+<text class="fi" x="180" y="270" text-anchor="middle" fill="#f39acb" font-size="16" style="--dl:1.2s">Đường cong bất kỳ</text>
+</svg></div>
+<div class="cap"><div class="tag">03 · PHÂN BIỆT</div><h2>Không phải cứ cong là trắc địa</h2><p>Một đường cong bất kỳ có thể uốn lượn tùy ý. Đường trắc địa thỏa điều kiện đặc biệt của không gian: nó là đường “thẳng” nội tại, không có độ cong ngang do chính hình học gây ra.</p></div>
+</section>
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(30,40,90,.5),rgba(8,8,24,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<path d="M45 230H315M45 230V55" stroke="#8fd3ff" stroke-width="2" fill="none"/>
+<path class="dr" pathLength="1" d="M55 215 L300 75" stroke="#ffc857" stroke-width="5" fill="none" style="--dl:.4s"/>
+<path d="M55 215 L300 215 L300 75" stroke="#f39acb" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+<text class="fi" x="180" y="48" fill="#fff" text-anchor="middle" font-size="18" style="--dl:1s">Mặt phẳng: đoạn thẳng</text>
+<text class="fi" x="180" y="265" fill="#dfe3f5" text-anchor="middle" font-size="15" style="--dl:1.4s">Đường trắc địa phẳng</text>
+</svg></div>
+<div class="cap"><div class="tag">04 · MẶT PHẲNG</div><h2>Trong mặt phẳng: đường thẳng</h2><p>Với mêtric Euclid quen thuộc, đường trắc địa là các đường thẳng khi đi với tốc độ đều. Đây là trường hợp đơn giản nhất của khái niệm tổng quát.</p></div>
+</section>
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(10,50,70,.55),rgba(5,8,26,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<circle cx="180" cy="135" r="95" fill="#102d50" stroke="#8fd3ff" stroke-width="2"/>
+<path d="M85 135H275" stroke="#8fd3ff" stroke-opacity=".25" stroke-dasharray="4 5"/>
+<path class="dr" pathLength="1" d="M180 40 C95 78 95 192 180 230" stroke="#ffc857" stroke-width="5" fill="none"/>
+<path class="dr" pathLength="1" d="M180 40 C265 78 265 192 180 230" stroke="#f39acb" stroke-width="5" fill="none" style="--dl:.7s"/>
+<circle cx="180" cy="40" r="6" fill="#fff"/><circle cx="180" cy="230" r="6" fill="#fff"/>
+<text class="fi" x="180" y="270" fill="#dfe3f5" text-anchor="middle" font-size="14" style="--dl:1.3s">Hai cung nối hai điểm đối cực</text>
+</svg></div>
+<div class="cap"><div class="tag">05 · NGẮN NHẤT?</div><h2>Không phải lúc nào cũng duy nhất</h2><p>Hai điểm đối cực trên mặt cầu có vô số cung đường tròn lớn nối chúng. Mỗi cung là một đoạn trắc địa và đều có cùng độ dài ngắn nhất giữa hai điểm ấy.</p></div>
+</section>
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(60,25,50,.5),rgba(8,8,24,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<path d="M45 230 Q180 25 315 230" fill="none" stroke="#ffc857" stroke-width="5"/>
+<path d="M45 230 C125 160 240 160 315 230" fill="none" stroke="#f39acb" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M45 230 L315 230" stroke="#8fd3ff" stroke-width="2" stroke-dasharray="4 6"/>
+<text class="fi" x="180" y="70" fill="#ffc857" text-anchor="middle" font-size="18" font-weight="800" style="--dl:.4s">Độ dài biến phân</text>
+<text class="fi" x="180" y="270" fill="#dfe3f5" text-anchor="middle" font-size="14" style="--dl:1s">So sánh các đường lân cận</text>
+</svg></div>
+<div class="cap"><div class="tag">06 · ĐỘ DÀI</div><h2>Liên hệ với độ dài</h2><p>Đường trắc địa là đường có độ dài <b>dừng ở bậc một</b> khi ta thay đổi đường đi một chút mà giữ nguyên hai đầu mút. Gần một điểm, nó thường cho đoạn đường ngắn nhất.</p></div>
+</section>
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(40,30,80,.5),rgba(8,8,24,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<text x="180" y="72" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">d²xᵏ/dt²</text>
+<text x="180" y="125" text-anchor="middle" fill="#ffc857" font-size="22" font-weight="800">+ Γᵏᵢⱼ (dxⁱ/dt)(dxʲ/dt)</text>
+<path d="M65 150H295" stroke="#8fd3ff" stroke-width="2"/>
+<text x="180" y="195" text-anchor="middle" fill="#8fd3ff" font-size="28" font-weight="800">= 0</text>
+<text class="fi" x="180" y="245" text-anchor="middle" fill="#dfe3f5" font-size="14" style="--dl:1s">Phương trình trắc địa</text>
+</svg></div>
+<div class="cap"><div class="tag">07 · PHƯƠNG TRÌNH</div><h2>Công thức mô tả đường đi</h2><p>Trong tọa độ, đường trắc địa thỏa mãn phương trình trên. <b>Γ</b> là ký hiệu Christoffel (các hệ số mô tả cách tọa độ thay đổi theo hình học), được tính từ mêtric.</p></div>
+</section>
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(25,55,60,.5),rgba(8,8,24,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<g fill="rgba(255,255,255,.05)" stroke-width="2">
+<rect x="20" y="20" width="320" height="68" rx="14" stroke="#8fd3ff"/>
+<rect x="20" y="116" width="320" height="68" rx="14" stroke="#ffc857"/>
+<rect x="20" y="212" width="320" height="68" rx="14" stroke="#4ade80"/>
+</g>
+<text x="38" y="61" fill="#8fd3ff" font-size="18" font-weight="800">Mêtric</text><text x="322" y="61" fill="#dfe3f5" font-size="14" text-anchor="end">quy tắc đo</text>
+<text x="38" y="157" fill="#ffc857" font-size="18" font-weight="800">Christoffel</text><text x="322" y="157" fill="#dfe3f5" font-size="14" text-anchor="end">hệ số tọa độ</text>
+<text x="38" y="253" fill="#4ade80" font-size="18" font-weight="800">Trắc địa</text><text x="322" y="253" fill="#dfe3f5" font-size="14" text-anchor="end">đường đi phù hợp</text>
+</svg></div>
+<div class="cap"><div class="tag">08 · LIÊN KẾT</div><h2>Mêtric quyết định trắc địa</h2><p>Mêtric cho biết cách đo độ dài. Từ mêtric, ta tính được Christoffel; rồi dùng chúng để viết phương trình trắc địa. Vì vậy, thay mêtric có thể làm thay đổi đường trắc địa.</p></div>
+</section>
+<section class="slide" style="--bg:linear-gradient(180deg,rgba(70,50,15,.5),rgba(8,8,24,.9))">
+<div class="scene"><svg viewBox="0 0 360 300">
+<circle cx="180" cy="135" r="86" fill="#102d50" stroke="#8fd3ff" stroke-width="2"/>
+<path d="M94 135H266M180 49V221" stroke="#8fd3ff" stroke-opacity=".3"/>
+<path d="M180 49 C110 85 110 185 180 221" fill="none" stroke="#ffc857" stroke-width="5"/>
+<circle cx="180" cy="49" r="6" fill="#fff"/><circle cx="180" cy="221" r="6" fill="#fff"/>
+<text class="fi" x="180" y="270" text-anchor="middle" fill="#dfe3f5" font-size="15" style="--dl:.7s">Đường thẳng theo hình học nội tại</text>
+</svg></div>
+<div class="cap"><div class="tag">09 · GHI NHỚ</div><h2>Ba điều cần nhớ</h2><p>1. Đường trắc địa là “đường thẳng” của không gian cong. 2. Mêtric quyết định cách đo và phương trình trắc địa. 3. Trắc địa không phải lúc nào cũng là đường ngắn nhất toàn cục (trên toàn bộ không gian).</p></div>
+</section>
+</div>
+<div class="start" id="start"><div class="orb">γ</div><h1>Đường<br>trắc địa</h1><p>Video dạng dọc, có hoạt ảnh và nhạc nền.<br>Vuốt ngang để chuyển cảnh; máy tính dùng phím ← →.</p><button id="go">▶ Chạm để xem</button></div>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),phone=$('#phone'),track=$('#track'),slides=[...document.querySelectorAll('.slide')],barsBox=$('#bars'),audio=$('#bgm');
+let cur=0,running=false,down=false,sx=0,sy=0;
+const bars=slides.map(()=>{const b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';barsBox.appendChild(b);return b.firstChild});
+function fit(){phone.style.setProperty('--u',phone.clientWidth/100+'px')}fit();addEventListener('resize',fit);
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));track.style.transform='translateX('+(-cur*100)+'%)';slides.forEach((s,k)=>s.classList.toggle('active',k===cur));bars.forEach((b,k)=>b.style.width=k<=cur?'100%':'0%')}
+phone.addEventListener('pointerdown',e=>{if(!running||e.target.closest('button'))return;down=true;sx=e.clientX;sy=e.clientY});
+phone.addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(cur+(dx<0?1:-1))}});
+phone.addEventListener('pointercancel',()=>down=false);
+addEventListener('keydown',e=>{if(!running)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+$('#go').addEventListener('click',()=>{$('#start').style.display='none';running=true;go(0);audio.volume=.55;audio.play().catch(()=>{});});
+$('#mute').addEventListener('click',e=>{e.stopPropagation();audio.muted=!audio.muted;$('#mute').textContent=audio.muted?'Nhạc: tắt':'Nhạc: bật';});
+})();
+</script>
+</body>
+</html>
