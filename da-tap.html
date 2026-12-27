@@ -74,6 +74,40 @@ input[type=range]{width:100%;accent-color:var(--cyan);margin:10px 0 0}
 .slide-count{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(min-width:700px){.deck>.card{flex-basis:100%}}
 
+
+/* Khung bài học thống nhất với duong-trac-dia.html */
+main{width:min(100%,560px);min-height:100vh;margin:auto;padding:18px 16px 34px}
+h1{font-size:clamp(27px,7vw,40px);line-height:1.08;margin:8px 0 6px}
+.lead{font-size:15px;margin:0 0 18px}
+.scene{height:530px;min-height:490px;max-height:530px;background:linear-gradient(155deg,#13263e,#0d1a2b);border:1px solid #29425e;border-radius:24px;padding:18px;display:flex;flex-direction:column;overflow:hidden}
+.sceneNo{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;flex:none}
+.scene h2{font-size:25px;line-height:1.16;margin:9px 0 12px;flex:none}
+.scene .visual{height:210px;min-height:210px;flex:none;border-radius:17px;background:radial-gradient(circle at 50% 45%,#1e4363,#0b1727 72%);display:grid;place-items:center;overflow:hidden;margin:2px 0 14px}
+.scene .visual svg{width:100%;height:100%;display:block}
+.scene .bodycopy{overflow-y:auto;overscroll-behavior:contain;min-height:0;color:#d5e3f2;font-size:14px;line-height:1.55;padding-right:3px}
+.scene .bodycopy strong{color:white}
+.scene .bodycopy p{font-size:14px;line-height:1.55;margin:6px 0}
+.scene .bodycopy ul{font-size:13px;line-height:1.5;padding-left:20px;margin:5px 0}
+.scene .bodycopy li{margin:5px 0}
+.scene .bodycopy figure{display:none}
+.scene .bodycopy .callout{font-size:13px;margin:7px 0;padding:9px 12px}
+.scene .bodycopy .formula{font-size:12px;padding:10px}
+.scene .bodycopy .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.scene .bodycopy .tile{padding:8px}
+.scene .bodycopy .tile h3{font-size:14px;margin:4px 0}
+.scene .bodycopy .tile p{font-size:12px}
+.scene .bodycopy .tabs{gap:6px;margin:4px 0}
+.scene .bodycopy .tabs button{font-size:12px;padding:7px 10px}
+.scene .bodycopy .explain{font-size:13px;min-height:70px;padding:10px}
+.slide-controls{display:flex;align-items:center;gap:10px;margin:14px 0 20px}
+.slide-controls button{flex:1;border-radius:12px;font-weight:700;padding:12px}
+.slide-controls button:disabled{opacity:.4;cursor:default}
+.slide-count{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.credits{margin-top:18px;padding:14px;border:1px solid #29425e;border-radius:16px;background:#0c1929;color:var(--muted);font-size:12px}
+.credits strong{color:var(--ink)}
+.nav{margin-top:16px}
+@media(min-width:560px){main{padding-top:26px}.scene{height:550px;min-height:530px;max-height:550px}}
+@media(max-width:390px){.scene{padding:15px}.scene .visual{height:185px;min-height:185px}.scene .bodycopy .grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -241,21 +275,72 @@ const art=[
 ];
 lessonCards.forEach((card,i)=>{const artBox=document.createElement('div');artBox.className='slide-art';artBox.innerHTML=art[i]||art[0];card.insertBefore(artBox,card.firstElementChild);});
 
-lessonCards.forEach(card=>deck.appendChild(card));
-const firstCard=document.querySelector('main>.player');
-firstCard.insertAdjacentElement('afterend',deck);
-document.getElementById('musicCredits').insertAdjacentElement('afterend',document.querySelector('.slide-controls'));
+
+// Một khung cảnh duy nhất, cùng cấu trúc với bài Đường trắc địa.
+const player=document.querySelector('main>.player');
+const credits=document.getElementById('musicCredits');
+const scene=document.createElement('section');
+scene.className='scene';
+scene.id='lessonScene';
+scene.setAttribute('aria-live','polite');
+scene.innerHTML='<div class="sceneNo" id="sceneNo"></div><h2 id="sceneTitle"></h2><div class="visual" id="sceneVisual"></div><div class="bodycopy" id="sceneBody"></div>';
+player.insertAdjacentElement('afterend',scene);
+const controls=document.querySelector('.slide-controls');
+scene.insertAdjacentElement('afterend',controls);
+const sceneNo=document.getElementById('sceneNo');
+const sceneTitle=document.getElementById('sceneTitle');
+const sceneVisual=document.getElementById('sceneVisual');
+const sceneBody=document.getElementById('sceneBody');
 const slideCount=document.getElementById('slideCount');
-const prevSlide=document.getElementById('slidePrev'),nextSlide=document.getElementById('slideNext');
-function currentSlide(){return Math.round(deck.scrollLeft/deck.clientWidth)}
-function updateSlides(){const i=currentSlide();slideCount.textContent=String(i+1).padStart(2,'0')+' / '+String(lessonCards.length).padStart(2,'0');prevSlide.disabled=i===0;nextSlide.textContent=i===lessonCards.length-1?'Xem lại ↻':'Tiếp theo →'}
-function goSlide(i){deck.scrollTo({left:Math.max(0,Math.min(lessonCards.length-1,i))*deck.clientWidth,behavior:'smooth'})}
-prevSlide.addEventListener('click',()=>goSlide(currentSlide()-1));
-nextSlide.addEventListener('click',()=>goSlide(currentSlide()===lessonCards.length-1?0:currentSlide()+1));
-deck.addEventListener('scroll',()=>{window.requestAnimationFrame(updateSlides)},{passive:true});
-window.addEventListener('resize',()=>goSlide(currentSlide()));
-document.addEventListener('keydown',e=>{const t=e.target,tag=t&&t.tagName?t.tagName.toLowerCase():'';if(tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable))return;if(e.key==='ArrowRight'){e.preventDefault();goSlide(currentSlide()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();goSlide(currentSlide()-1)}});
-updateSlides();
+const prevSlide=document.getElementById('slidePrev');
+const nextSlide=document.getElementById('slideNext');
+let slideIndex=0;
+function renderSlide(){
+ const card=lessonCards[slideIndex];
+ const artBox=card.querySelector('.slide-art');
+ const tag=card.querySelector('.tag');
+ const heading=card.querySelector('h2');
+ sceneNo.textContent=tag?tag.textContent:(String(slideIndex+1).padStart(2,'0')+' · Nội dung');
+ sceneTitle.innerHTML=heading?heading.innerHTML:'';
+ sceneVisual.innerHTML=artBox?artBox.innerHTML:'';
+ const content=[...card.children].filter(el=>el!==artBox&&el!==tag&&el!==heading);
+ sceneBody.innerHTML=content.map(el=>el.outerHTML).join('');
+ slideCount.textContent=String(slideIndex+1).padStart(2,'0')+' / '+String(lessonCards.length).padStart(2,'0');
+ prevSlide.disabled=slideIndex===0;
+ nextSlide.textContent=slideIndex===lessonCards.length-1?'Xem lại ↻':'Tiếp theo →';
+ sceneBody.scrollTop=0;
+}
+function goSlide(i){
+ slideIndex=Math.max(0,Math.min(lessonCards.length-1,i));
+ renderSlide();
+}
+prevSlide.addEventListener('click',()=>goSlide(slideIndex-1));
+nextSlide.addEventListener('click',()=>goSlide(slideIndex===lessonCards.length-1?0:slideIndex+1));
+
+// Vuốt trái/lên để sang trang; vuốt phải/xuống để quay lại.
+let touchX=0,touchY=0;
+scene.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchX=t.clientX;touchY=t.clientY;},{passive:true});
+scene.addEventListener('touchend',e=>{
+ const t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<42)return;
+ if(Math.abs(dx)>Math.abs(dy)){if(dx<0)goSlide(slideIndex+1);else goSlide(slideIndex-1);}
+ else {if(dy<0)goSlide(slideIndex+1);else goSlide(slideIndex-1);}
+},{passive:true});
+document.addEventListener('keydown',e=>{
+ const t=e.target,tag=t&&t.tagName?t.tagName.toLowerCase():'';
+ if(tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();goSlide(slideIndex+1);}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goSlide(slideIndex-1);}
+});
+sceneBody.addEventListener('click',e=>{
+ const button=e.target.closest('[data-example]');
+ if(!button)return;
+ sceneBody.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ const text=sceneBody.querySelector('#exampleText');
+ if(text)text.innerHTML=descriptions[button.dataset.example];
+});
+renderSlide();
+
 
 const audio=document.getElementById('music'),toggle=document.getElementById('toggle'),seek=document.getElementById('seek'),clock=document.getElementById('clock'),trackSelect=document.getElementById('trackSelect');
 const tracks={onandon:{src:'assets/music.mp3',title:'On & On — Cartoon, Jéja feat. Daniel Levi',credit:'creditOnandon'},symbolism:{src:'assets/symbolism.mp3',title:'Symbolism — Electro-Light',credit:'creditSymbolism'}};
