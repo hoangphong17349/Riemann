@@ -82,13 +82,13 @@ h1{font-size:clamp(27px,7vw,40px);line-height:1.08;margin:8px 0 6px}
 .scene{height:530px;min-height:490px;max-height:530px;background:linear-gradient(155deg,#13263e,#0d1a2b);border:1px solid #29425e;border-radius:24px;padding:18px;display:flex;flex-direction:column;overflow:hidden}
 .sceneNo{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;flex:none}
 .scene h2{font-size:25px;line-height:1.16;margin:9px 0 12px;flex:none}
-.scene .visual{height:210px;min-height:210px;flex:none;border-radius:17px;background:radial-gradient(circle at 50% 45%,#1e4363,#0b1727 72%);display:grid;place-items:center;overflow:hidden;margin:2px 0 14px}
+.scene .visual{height:170px;min-height:170px;flex:none;border-radius:17px;background:radial-gradient(circle at 50% 45%,#1e4363,#0b1727 72%);display:grid;place-items:center;overflow:hidden;margin:2px 0 14px}
 .scene .visual svg{width:100%;height:100%;display:block}
-.scene .bodycopy{overflow-y:auto;overscroll-behavior:contain;min-height:0;color:#d5e3f2;font-size:14px;line-height:1.55;padding-right:3px}
+.scene .bodycopy{flex:1;min-height:0;overflow:hidden;color:#d5e3f2;font-size:13px;line-height:1.38;padding-right:3px}
 .scene .bodycopy strong{color:white}
-.scene .bodycopy p{font-size:14px;line-height:1.55;margin:6px 0}
-.scene .bodycopy ul{font-size:13px;line-height:1.5;padding-left:20px;margin:5px 0}
-.scene .bodycopy li{margin:5px 0}
+.scene .bodycopy p{font-size:1em;line-height:1.38;margin:4px 0}
+.scene .bodycopy ul{font-size:.96em;line-height:1.35;padding-left:18px;margin:4px 0}
+.scene .bodycopy li{margin:3px 0}
 .scene .bodycopy figure{display:none}
 .scene .bodycopy .callout{font-size:13px;margin:7px 0;padding:9px 12px}
 .scene .bodycopy .formula{font-size:12px;padding:10px}
@@ -107,7 +107,7 @@ h1{font-size:clamp(27px,7vw,40px);line-height:1.08;margin:8px 0 6px}
 .credits strong{color:var(--ink)}
 .nav{margin-top:16px}
 @media(min-width:560px){main{padding-top:26px}.scene{height:550px;min-height:530px;max-height:550px}}
-@media(max-width:390px){.scene{padding:15px}.scene .visual{height:185px;min-height:185px}.scene .bodycopy .grid{grid-template-columns:1fr}}
+@media(max-width:390px){.scene{padding:15px}.scene .visual{height:150px;min-height:150px}.scene .bodycopy .grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -295,6 +295,22 @@ const slideCount=document.getElementById('slideCount');
 const prevSlide=document.getElementById('slidePrev');
 const nextSlide=document.getElementById('slideNext');
 let slideIndex=0;
+function fitSceneBody(){
+ const styles=['fontSize','lineHeight'];
+ sceneBody.style.zoom='1';
+ let size=13;
+ sceneBody.style.fontSize=size+'px';
+ sceneBody.style.lineHeight='1.38';
+ while(sceneBody.scrollHeight>sceneBody.clientHeight+1 && size>10){
+  size-=0.5;
+  sceneBody.style.fontSize=size+'px';
+ }
+ let zoom=1;
+ while(sceneBody.scrollHeight>sceneBody.clientHeight+1 && zoom>0.76){
+  zoom-=0.04;
+  sceneBody.style.zoom=String(zoom);
+ }
+}
 function renderSlide(){
  const card=lessonCards[slideIndex];
  const artBox=card.querySelector('.slide-art');
@@ -305,6 +321,7 @@ function renderSlide(){
  sceneVisual.innerHTML=artBox?artBox.innerHTML:'';
  const content=[...card.children].filter(el=>el!==artBox&&el!==tag&&el!==heading);
  sceneBody.innerHTML=content.map(el=>el.outerHTML).join('');
+ fitSceneBody();
  slideCount.textContent=String(slideIndex+1).padStart(2,'0')+' / '+String(lessonCards.length).padStart(2,'0');
  prevSlide.disabled=slideIndex===0;
  nextSlide.textContent=slideIndex===lessonCards.length-1?'Xem lại ↻':'Tiếp theo →';
@@ -337,6 +354,7 @@ sceneBody.addEventListener('click',e=>{
  sceneBody.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  const text=sceneBody.querySelector('#exampleText');
  if(text)text.innerHTML=descriptions[button.dataset.example];
+ fitSceneBody();
 });
 renderSlide();
 lessonCards.forEach(card=>card.remove());
