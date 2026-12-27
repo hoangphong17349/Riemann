@@ -3,109 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Giải thích — Đường trắc địa có luôn ngắn nhất?</title>
+<meta name="theme-color" content="#07111f">
+<title>Đường tròn lớn và cung của đường tròn lớn</title>
 <style>
 :root{--bg:#07111f;--panel:#12243a;--ink:#edf5ff;--muted:#b3c4d8;--cyan:#69e1e8;--gold:#ffd27a;--pink:#f39acb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#193858 0,#07111f 55%);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-main{width:min(920px,100%);margin:auto;padding:24px 18px 50px}
-a{color:var(--cyan)}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.12;margin:8px 0 10px}h2{font-size:24px;margin:0 0 10px}
-.lead{color:var(--muted);font-size:18px;max-width:760px}
-.card{background:linear-gradient(145deg,#142a43,#0d1a2b);border:1px solid #2b4968;border-radius:20px;padding:20px;margin:18px 0}
-.diagram{background:#091727;border-radius:16px;padding:10px;margin:12px 0}
-svg{width:100%;height:auto;display:block;max-height:300px}
-.small{font-size:13px;color:var(--muted)}.key{color:var(--gold);font-weight:750}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.pill{display:inline-block;padding:4px 9px;border:1px solid #42617e;border-radius:999px;color:var(--cyan);font-size:12px;font-weight:700}
-strong{color:white}.formula{font-size:clamp(20px,4vw,28px);text-align:center;padding:14px;color:var(--gold);font-weight:750}
-.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.nav a{padding:10px 14px;border-radius:12px;border:1px solid #42617e;text-decoration:none}
-@media(min-width:700px){main{padding-top:36px}.card{padding:25px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% 0,#193858 0,#07111f 55%);color:var(--ink);font:16px/1.7 system-ui,-apple-system,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:26px 18px 54px}
+a{color:var(--cyan);text-underline-offset:3px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.12;margin:8px 0 14px}
+h2{font-size:clamp(21px,4vw,27px);line-height:1.25;margin:8px 0 12px}
+.lead{color:var(--muted);font-size:18px;max-width:780px}
+.card{background:linear-gradient(145deg,#142a43,#0d1a2b);border:1px solid #2b4968;border-radius:20px;padding:20px;margin:20px 0}
+.pill{display:inline-block;padding:4px 10px;border:1px solid #42617e;border-radius:999px;color:var(--cyan);font-size:12px;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.figure{background:#091727;border:1px solid #233f5d;border-radius:16px;padding:12px;margin:14px 0}
+.figure img{width:100%;height:auto;display:block;border-radius:10px}
+.caption,.small{font-size:13px;color:var(--muted)}
+.caption{margin:8px 2px 0}
+.callout{border-left:4px solid var(--gold);padding:10px 14px;background:#182b40;border-radius:0 12px 12px 0;margin:16px 0}
+strong{color:#fff}
+.key{color:var(--gold);font-weight:750}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.nav a{padding:10px 14px;border-radius:12px;border:1px solid #42617e;text-decoration:none}
+.sources li{margin:8px 0}
+@media(min-width:700px){main{padding-top:38px}.card{padding:26px}}
 </style>
 </head>
 <body>
-<main>
+<main id="top">
 <div class="eyebrow">Hình học Riemann · Giải thích bổ sung</div>
-<h1>Đường trắc địa có luôn là đường ngắn nhất không?</h1>
-<p class="lead">Không. Một đường trắc địa là “đường thẳng” theo hình học của mặt cong, nhưng nó không nhất thiết là đường ngắn nhất giữa hai điểm nếu xét trên toàn bộ không gian.</p>
+<h1>Đường tròn lớn và cung của đường tròn lớn</h1>
+<p class="lead">Có một điểm dễ gây nhầm lẫn: “đường tròn lớn” không phải là một cung dài. Đó là đường tròn lớn nhất có thể tạo ra khi cắt mặt cầu bằng một mặt phẳng đi qua tâm của nó.</p>
 
 <section class="card">
-<span class="pill">01 · Phân biệt hai ý</span>
-<h2>“Là đường trắc địa” khác với “ngắn nhất”</h2>
-<p><strong>Đường trắc địa</strong> là đường cong thỏa mãn phương trình trắc địa. Nó mô tả cách đi thẳng theo hình học được xác định bởi metric (quy tắc đo độ dài và góc).</p>
-<p><strong>Đường ngắn nhất</strong> là đường có độ dài nhỏ nhất trong tất cả những đường nối cùng hai điểm đầu cuối.</p>
+<span class="pill">01 · Khái niệm cơ bản</span>
+<h2>Đường tròn lớn là gì?</h2>
+<p>Hãy tưởng tượng bạn có một quả bóng hình cầu và dùng một mặt phẳng cắt quả bóng.</p>
+<ul>
+<li>Nếu mặt phẳng đi qua đúng tâm quả cầu, giao tuyến giữa mặt phẳng và mặt cầu là một <strong>đường tròn lớn</strong>.</li>
+<li>Nếu mặt phẳng không đi qua tâm, giao tuyến là một <strong>đường tròn nhỏ</strong>, có bán kính nhỏ hơn.</li>
+</ul>
 <div class="grid">
-<div class="diagram">
-<svg viewBox="0 0 360 180" aria-label="Hai đường nối hai điểm với độ dài khác nhau">
-<circle cx="38" cy="132" r="6" fill="#ffd27a"/><circle cx="322" cy="132" r="6" fill="#ffd27a"/>
-<path d="M38 132 L322 132" stroke="#69e1e8" stroke-width="5" stroke-linecap="round"/>
-<path d="M38 132 C95 -5 265 -5 322 132" stroke="#f39acb" stroke-width="4" fill="none"/>
-<text x="180" y="155" text-anchor="middle" fill="#b3c4d8" font-size="12">Cùng A và B, độ dài khác nhau</text>
-<text x="180" y="35" text-anchor="middle" fill="#f39acb" font-size="12">Đường vòng dài hơn</text>
-</svg>
-<p class="small">Trên mặt phẳng, đoạn thẳng là đường ngắn nhất. Trên mặt cong, ta phải dùng metric của mặt đó để xác định độ dài.</p>
+<div class="figure">
+<img src="https://images.openai.com/static-rsc-4/bHkp-LSSSmmJFgv4e5HCO_HERkx7--znM0DVNjEgpijULp_WZhh5-zHiWrPLAwG1Z4CQgGbcQOB3A5asRr2_m7-iyCjTLIixo_4oSUMD_PPUAPvO95cd_xXv5UrCJ66uprz-k0nK4PUdm0qFSXraNCVbkQpXjPwLTXntZ2sErzc?purpose=inline" alt="Minh họa đường tròn lớn trên mặt cầu" loading="lazy">
+<p class="caption">Minh họa đường tròn lớn trên mặt cầu.</p>
 </div>
-<div class="diagram">
-<svg viewBox="0 0 360 180" aria-label="So sánh đường ngắn và đường dài trên một vòng tròn lớn">
-<circle cx="180" cy="88" r="66" fill="#123b58" stroke="#69e1e8" stroke-width="2"/>
-<circle cx="114" cy="88" r="5" fill="#ffd27a"/><circle cx="246" cy="88" r="5" fill="#ffd27a"/>
-<path d="M114 88 A66 66 0 0 1 246 88" stroke="#69e1e8" stroke-width="5" fill="none"/>
-<path d="M114 88 A66 66 0 1 0 246 88" stroke="#f39acb" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
-<text x="180" y="174" text-anchor="middle" fill="#b3c4d8" font-size="12">Hai cung cùng nằm trên một đường tròn</text>
-</svg>
-<p class="small">Trên một đường tròn lớn, cung ngắn hơn giữa hai điểm không đối cực là đường ngắn nhất; cung dài còn lại vẫn nằm trên đường tròn lớn.</p>
+<div class="figure">
+<img src="https://images.openai.com/static-rsc-4/782Vdff8N-D4QTXX5ddd3RmwMFQ29z3KFVedny2X3VdTGsSQun5EV0vBzPdWNx0tGVbcbUAjhBeE0VQMDcrcc0H3fdGt--oQoFPixgVUokPeqp_FPSzASz5Yy05oC8na2sIL0hkcmQtk0HeEhVSsy_emQDbT2nup4RqgtdjD6QU?purpose=inline" alt="Minh họa các đường tròn trên Trái Đất" loading="lazy">
+<p class="caption">Minh họa các đường tròn trên Trái Đất.</p>
 </div>
 </div>
+<p>Ví dụ trên Trái Đất:</p>
+<ul>
+<li>Xích đạo là một đường tròn lớn.</li>
+<li>Các vĩ tuyến khác xích đạo là những đường tròn nhỏ.</li>
+<li>Các kinh tuyến (những đường nối hai cực) nằm trên các đường tròn lớn.</li>
+</ul>
 </section>
 
 <section class="card">
-<span class="pill">02 · Vì sao vẫn gọi là trắc địa?</span>
-<h2>Đường trắc địa là “thẳng tại chỗ”</h2>
-<p>Hãy hình dung một người đi trên mặt cầu. Ở mỗi điểm, người đó không chủ động bẻ lái sang một hướng khác trong mặt phẳng tiếp xúc (mặt phẳng chạm mặt cầu tại điểm ấy). Đường đi thu được là đường trắc địa.</p>
-<p>Điều kiện này mang tính <strong>địa phương</strong> (xét trong vùng rất nhỏ quanh một điểm). Nó không bảo đảm rằng nếu kéo dài đường đi thật xa thì toàn bộ hành trình vẫn ngắn nhất.</p>
-<div class="diagram">
-<svg viewBox="0 0 700 230" aria-label="Đường trắc địa kéo dài quanh mặt cầu">
-<circle cx="350" cy="112" r="88" fill="#123b58" stroke="#69e1e8" stroke-width="2"/>
-<path d="M262 112 C270 26 430 26 438 112 C430 198 270 198 262 112" fill="none" stroke="#ffd27a" stroke-width="4"/>
-<path d="M262 112 C270 26 430 26 438 112" fill="none" stroke="#69e1e8" stroke-width="5"/>
-<circle cx="262" cy="112" r="6" fill="#f39acb"/><circle cx="438" cy="112" r="6" fill="#f39acb"/>
-<text x="350" y="218" text-anchor="middle" fill="#b3c4d8" font-size="13">Đường vẫn là trắc địa khi tiếp tục kéo dài</text>
-</svg>
+<span class="pill">02 · Từ đường tròn đến cung</span>
+<h2>Vậy cung của đường tròn lớn là gì?</h2>
+<p>Đường tròn lớn là một vòng khép kín. Khi chọn hai điểm A và B trên vòng tròn đó, ta có hai cung nối A với B:</p>
+<ul>
+<li><strong>Cung ngắn</strong>: phần đường cong ngắn hơn giữa A và B.</li>
+<li><strong>Cung dài</strong>: phần đường cong còn lại, đi vòng xa hơn.</li>
+</ul>
+<div class="figure">
+<img src="https://images.openai.com/static-rsc-4/0uf4D9dZKKtGFd8pkUEWf_lAac2HrEBM8tVFbK1aZrx1LRjH7KSINGFpBkPIy1OxtKvkDNB4LuFzDvulbJSo0qxz-l5oMKjpQ8Uyf7Yc3N-vKWUROo-yh4bu6rqsWRf1ia6X89QiiU4SwAJMWCrytJgnnckudekrh-KLTJgoiNA?purpose=inline" alt="Minh họa hai cung nối hai điểm trên đường tròn lớn" loading="lazy">
+<p class="caption">Hai cung nối cùng hai điểm A và B trên một đường tròn.</p>
 </div>
-<p>Trên mặt cầu, các đường trắc địa là những vòng tròn lớn. Nếu đi từ A đến B theo cung ngắn thì ta có đường ngắn nhất. Nếu tiếp tục đi vòng theo cung dài, đường vẫn là một phần của đường tròn lớn, nhưng không còn là đường ngắn nhất nối A với B.</p>
+<div class="callout"><strong>Lưu ý về cách gọi:</strong> Trong bài này, nên nói “cung của đường tròn lớn” để chỉ một cung nằm trên đường tròn lớn. Không nên hiểu cụm đó là “cung dài”: cung ấy có thể là cung ngắn hoặc cung dài.</div>
+<p>Thông thường, khi nói đến đường trắc địa ngắn nhất trên mặt cầu giữa hai điểm không đối cực, ta chọn <strong>cung ngắn hơn</strong> của đường tròn lớn đi qua hai điểm đó.</p>
 </section>
 
 <section class="card">
-<span class="pill">03 · Ví dụ đặc biệt</span>
-<h2>Hai điểm đối cực: vô số đường ngắn nhất</h2>
-<p>Hai điểm đối cực là hai điểm nằm đối diện nhau qua tâm hình cầu, chẳng hạn Bắc Cực và Nam Cực. Mọi kinh tuyến đều nối hai cực bằng một nửa đường tròn lớn.</p>
-<div class="diagram">
-<svg viewBox="0 0 520 270" aria-label="Nhiều kinh tuyến nối Bắc Cực và Nam Cực">
-<circle cx="260" cy="130" r="102" fill="#123b58" stroke="#69e1e8" stroke-width="2"/>
-<path d="M260 28 C170 80 170 180 260 232 C350 180 350 80 260 28" stroke="#ffd27a" stroke-width="4" fill="none"/>
-<path d="M260 28 C350 80 350 180 260 232 C170 180 170 80 260 28" stroke="#f39acb" stroke-width="4" fill="none"/>
-<path d="M260 28 C225 80 225 180 260 232 C295 180 295 80 260 28" stroke="#69e1e8" stroke-width="3" fill="none"/>
-<circle cx="260" cy="28" r="7" fill="white"/><circle cx="260" cy="232" r="7" fill="white"/>
-<text x="276" y="20" fill="#edf5ff" font-size="13">Bắc Cực</text><text x="276" y="252" fill="#edf5ff" font-size="13">Nam Cực</text>
-</svg>
+<span class="pill">03 · Liên hệ với đường trắc địa</span>
+<h2>Tại sao đường trắc địa trên mặt cầu là cung của đường tròn lớn?</h2>
+<p>Hãy tưởng tượng bạn muốn đi từ Việt Nam đến một địa điểm ở châu Mỹ. Bạn phải di chuyển trên bề mặt Trái Đất, chứ không đi xuyên qua lòng Trái Đất.</p>
+<p>Trên mặt cầu, đường trắc địa (đường “thẳng” theo hình học của mặt cầu) chính là một phần của đường tròn lớn. Vì vậy, đường đi ngắn nhất giữa hai điểm không đối cực nằm trên cung ngắn của đường tròn lớn nối chúng.</p>
+<div class="grid">
+<div class="figure">
+<p><strong>Trong mặt phẳng</strong></p>
+<p>Đường trắc địa là đoạn thẳng.</p>
 </div>
-<p>Ở trường hợp này, các đường khác nhau không có độ dài lớn nhỏ hơn nhau: tất cả các nửa đường tròn lớn đều có độ dài <span class="key">πR</span>, với R là bán kính hình cầu.</p>
-<div class="formula">d = πR</div>
+<div class="figure">
+<p><strong>Trên mặt cầu</strong></p>
+<p>Đường trắc địa là cung của đường tròn lớn.</p>
+</div>
+</div>
+<p class="small">Nói chính xác hơn: mọi cung nằm trên đường tròn lớn đều là một đoạn của đường trắc địa. Nhưng không phải cung nào cũng là đường ngắn nhất giữa hai đầu mút của nó.</p>
 </section>
 
 <section class="card">
-<span class="pill">04 · Kết luận chính xác</span>
-<h2>Hãy nhớ ba mệnh đề này</h2>
-<ol>
-<li>Đường trắc địa luôn là đường “thẳng” theo hình học nội tại của không gian.</li>
-<li>Trong một vùng đủ nhỏ, đường trắc địa thường là đường ngắn nhất nối hai điểm gần nhau.</li>
-<li>Trên toàn bộ không gian, một đường trắc địa có thể không còn ngắn nhất. Ngược lại, đường ngắn nhất (nếu tồn tại và đủ trơn) là một đường trắc địa.</li>
-</ol>
-<p class="small">Nói ngắn gọn: <strong>đường ngắn nhất ⇒ đường trắc địa</strong> (với các điều kiện phù hợp), nhưng <strong>đường trắc địa ⇏ luôn là đường ngắn nhất toàn cục</strong>.</p>
+<span class="pill">04 · Liên hệ với hình trong bài học</span>
+<h2>Đọc hình minh họa như thế nào?</h2>
+<p>Đường màu vàng trong hình bài học biểu diễn một cung của đường tròn lớn. Hai chấm màu hồng là hai điểm đầu và cuối của cung.</p>
+<p>Tuy nhiên, hình minh họa chưa thể hiện rõ mặt phẳng đi qua tâm quả cầu. Vì vậy, người xem có thể chưa hiểu vì sao đường cong ấy được gọi là một phần của đường tròn lớn.</p>
+<div class="callout"><strong>Cần nhớ:</strong> Đường tròn lớn là giao tuyến giữa mặt cầu và một mặt phẳng đi qua tâm mặt cầu. Một cung của đường tròn lớn là một đường trắc địa trên mặt cầu.</div>
+<p>Đây là lý do hình học Riemann (nghiên cứu hình học trên những không gian có thể cong) không thể chỉ dùng khái niệm đường thẳng như trong hình học phẳng.</p>
+</section>
+
+<section class="card">
+<h2>Tài liệu hình ảnh tham khảo</h2>
+<ul class="sources">
+<li><a href="https://images.openai.com/static-rsc-4/bHkp-LSSSmmJFgv4e5HCO_HERkx7--znM0DVNjEgpijULp_WZhh5-zHiWrPLAwG1Z4CQgGbcQOB3A5asRr2_m7-iyCjTLIixo_4oSUMD_PPUAPvO95cd_xXv5UrCJ66uprz-k0nK4PUdm0qFSXraNCVbkQpXjPwLTXntZ2sErzc?purpose=inline" target="_blank" rel="noopener noreferrer">Great Circle – Citizendium</a></li>
+<li><a href="https://images.openai.com/static-rsc-4/782Vdff8N-D4QTXX5ddd3RmwMFQ29z3KFVedny2X3VdTGsSQun5EV0vBzPdWNx0tGVbcbUAjhBeE0VQMDcrcc0H3fdGt--oQoFPixgVUokPeqp_FPSzASz5Yy05oC8na2sIL0hkcmQtk0HeEhVSsy_emQDbT2nup4RqgtdjD6QU?purpose=inline" target="_blank" rel="noopener noreferrer">Systems of Location – GEOG 101</a></li>
+<li><a href="https://images.openai.com/static-rsc-4/IvJ8Xc7ArY9wMM8PufLBDa5fl-ma0p5RAhezyG9QvXSjwFrD0ZOwVrfjahdFXFtlOdnbqYSsbnGApnU5FpbWG8Pmp0TKMDprlon99qkwRqAVF64cv9_fzASGTQ80LeinL6E1-N3Ljh1bqKQP8JwRuc_J41ctQf_CUslocGQqH6s?purpose=inline" target="_blank" rel="noopener noreferrer">INS and IRS – Study Aircrafts</a></li>
+<li><a href="https://medium.com/@mustafa.dokumaci/how-i-learnt-great-circle-distance-4148f66c0c64" target="_blank" rel="noopener noreferrer">How I learned the great circle distance – Medium</a></li>
+</ul>
 </section>
 
 <div class="nav">
 <a href="riemann-geodesic-on-and-on.html">← Quay lại bài Đường trắc địa</a>
-<a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Lên đầu trang ↑</a>
+<a href="#top">Lên đầu trang ↑</a>
 </div>
 </main>
 </body>
