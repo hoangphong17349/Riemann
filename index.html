@@ -46,11 +46,16 @@ svg{width:100%;height:100%}.bodycopy{color:#d5e3f2;font-size:15px}.bodycopy stro
     <div class="playerrow">
       <button class="play" id="toggle" aria-label="Phát nhạc">▶</button>
       <div class="track">
-        <strong>On &amp; On — Cartoon, Jéja feat. Daniel Levi</strong>
-        <small>NCS Release · Nhạc nền bài học</small>
+        <strong id="trackTitle">On &amp; On — Cartoon, Jéja feat. Daniel Levi</strong>
+        <small id="trackSubtitle">NCS Release · Nhạc nền bài học</small>
       </div>
       <div class="time" id="clock">00:00</div>
     </div>
+    <label for="trackSelect" style="display:block;margin-top:10px;color:var(--muted);font-size:12px">Chọn bài nhạc</label>
+    <select id="trackSelect" aria-label="Chọn bài nhạc" style="width:100%;margin-top:5px;padding:9px 10px;border-radius:9px;border:1px solid #3b5a79;background:#0c1929;color:var(--ink);font:inherit">
+      <option value="onandon">On &amp; On — Cartoon, Jéja</option>
+      <option value="symbolism">Symbolism — Electro-Light</option>
+    </select>
     <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua nhạc">
     <audio id="music" preload="metadata">
       <source src="assets/music.mp3" type="audio/mpeg">
@@ -82,10 +87,17 @@ svg{width:100%;height:100%}.bodycopy{color:#d5e3f2;font-size:15px}.bodycopy stro
 
   <section class="credits">
     <strong>Music credits</strong><br>
-    Song: Cartoon, Jéja - On &amp; On (feat. Daniel Levi) [NCS Release]<br>
-    Music provided by NoCopyrightSounds<br>
-    Free Download/Stream: <a href="https://ncs.io/onandon" target="_blank" rel="noopener">https://ncs.io/onandon</a><br><br>
-    <strong>Ghi chú giấy phép:</strong> NCS cho phép dùng miễn phí trong video/livestream của nhà sáng tạo độc lập khi ghi công. Các hình thức khác (ví dụ ứng dụng, game, phim hoặc sản phẩm thương mại) có thể cần giấy phép riêng. Xem <a href="https://ncs.io/usage-policy" target="_blank" rel="noopener">NCS Usage Policy</a>.
+    <div id="creditOnandon">
+      Song: Cartoon, Jéja - On &amp; On (feat. Daniel Levi) [NCS Release]<br>
+      Music provided by NoCopyrightSounds<br>
+      Free Download/Stream: <a href="https://ncs.io/onandon" target="_blank" rel="noopener">https://ncs.io/onandon</a>
+    </div>
+    <div id="creditSymbolism" style="display:none;margin-top:10px">
+      Song: Electro-Light - Symbolism [NCS Release]<br>
+      Music provided by NoCopyrightSounds<br>
+      Free Download/Stream: <a href="https://ncs.io/symbolism" target="_blank" rel="noopener">https://ncs.io/symbolism</a>
+    </div>
+    <br><strong>Ghi chú giấy phép:</strong> NCS cho phép dùng miễn phí trong video/livestream của nhà sáng tạo độc lập khi ghi công. Các hình thức khác (ví dụ ứng dụng, game, phim hoặc sản phẩm thương mại) có thể cần giấy phép riêng. Xem <a href="https://ncs.io/usage-policy" target="_blank" rel="noopener">NCS Usage Policy</a>.
   </section>
   <div class="footer">Nhạc chỉ phát khi bạn bấm nút ▶. File HTML này chứa sẵn dữ liệu MP3.</div>
 </main>
@@ -115,8 +127,23 @@ function render(){
 }
 $("prev").addEventListener("click",()=>{index=Math.max(0,index-1);render()});
 $("next").addEventListener("click",()=>{index=(index+1)%scenes.length;render()});
-const audio=$("music"),toggle=$("toggle"),seek=$("seek"),clock=$("clock");
+const audio=$("music"),toggle=$("toggle"),seek=$("seek"),clock=$("clock"),trackSelect=$("trackSelect");
+const trackTitle=$("trackTitle"),trackSubtitle=$("trackSubtitle");
+const tracks={
+ onandon:{src:"assets/music.mp3",title:"On & On — Cartoon, Jéja feat. Daniel Levi",subtitle:"NCS Release · Nhạc nền bài học",credit:"creditOnandon"},
+ symbolism:{src:"assets/symbolism.mp3",title:"Symbolism — Electro-Light",subtitle:"NCS Release · Nhạc nền bài học",credit:"creditSymbolism"}
+};
 function fmt(t){if(!Number.isFinite(t))return"00:00";return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")}
+trackSelect.addEventListener("change",()=>{
+ const track=tracks[trackSelect.value];
+ const wasPlaying=!audio.paused;
+ audio.pause();audio.src=track.src;audio.load();audio.currentTime=0;
+ trackTitle.textContent=track.title;trackSubtitle.textContent=track.subtitle;
+ $("creditOnandon").style.display=track.credit==="creditOnandon"?"block":"none";
+ $("creditSymbolism").style.display=track.credit==="creditSymbolism"?"block":"none";
+ clock.textContent="00:00";seek.value=0;toggle.textContent="▶";toggle.setAttribute("aria-label","Phát nhạc");
+ if(wasPlaying)audio.play().then(()=>{toggle.textContent="Ⅱ";toggle.setAttribute("aria-label","Tạm dừng nhạc")}).catch(()=>{});
+});
 toggle.addEventListener("click",async()=>{
  if(audio.paused){try{await audio.play();toggle.textContent="Ⅱ";toggle.setAttribute("aria-label","Tạm dừng nhạc")}catch(e){toggle.textContent="▶";}}
  else{audio.pause();toggle.textContent="▶";toggle.setAttribute("aria-label","Phát nhạc")}
