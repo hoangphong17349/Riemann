@@ -340,7 +340,7 @@ sceneBody.addEventListener('click',e=>{
  if(text)text.innerHTML=descriptions[button.dataset.example];
 });
 renderSlide();
-
+lessonCards.forEach(card=>card.remove());
 
 const audio=document.getElementById('music'),toggle=document.getElementById('toggle'),seek=document.getElementById('seek'),clock=document.getElementById('clock'),trackSelect=document.getElementById('trackSelect');
 const tracks={onandon:{src:'assets/music.mp3',title:'On & On — Cartoon, Jéja feat. Daniel Levi',credit:'creditOnandon'},symbolism:{src:'assets/symbolism.mp3',title:'Symbolism — Electro-Light',credit:'creditSymbolism'}};
