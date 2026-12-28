@@ -24,7 +24,7 @@ input[type=range]{width:100%;accent-color:var(--cyan);margin:10px 0 0}
 h2{font-size:25px;line-height:1.16;margin:9px 0 12px}
 .visual{height:210px;border-radius:17px;background:radial-gradient(circle at 50% 45%,#1e4363,#0b1727 72%);display:grid;place-items:center;overflow:hidden;margin:2px 0 16px}
 svg{width:100%;height:100%}.bodycopy{color:#d5e3f2;font-size:15px}.bodycopy strong{color:white}
-.visual.full{height:auto;background:none;border-radius:14px;margin:auto -9px;cursor:zoom-in}.visual.full svg{height:auto;display:block}
+.visual.full{height:auto;background:none;border-radius:14px;margin:auto -9px}.visual.full svg{height:auto;display:block}
 .points{margin:0 0 10px;padding-left:20px}.points li{margin-bottom:6px}.points li::marker{color:var(--cyan)}
 .note{border-left:3px solid var(--cyan);padding:9px 12px;margin-top:12px;background:#122b40;border-radius:0 10px 10px 0;color:#d9edf5;font-size:13px}
 .nav{display:flex;align-items:center;gap:10px;margin-top:15px}
@@ -127,7 +127,6 @@ function render(){
 }
 $("prev").addEventListener("click",()=>{index=Math.max(0,index-1);render()});
 $("next").addEventListener("click",()=>{index=(index+1)%scenes.length;render()});
-$("visual").addEventListener("click",()=>{if(!scenes[index].full)return;const z=document.createElement("div");z.style.cssText="position:fixed;inset:0;z-index:9;overflow:auto;background:#07111ff2;cursor:zoom-out;display:flex";const g=$("visual").firstElementChild.cloneNode(true);g.style.cssText="margin:auto;width:max(100%,900px);max-width:1536px;height:auto;flex:none";z.append(g);z.onclick=()=>z.remove();document.body.append(z)});
 const audio=$("music"),toggle=$("toggle"),seek=$("seek"),clock=$("clock"),trackSelect=$("trackSelect");
 const trackTitle=$("trackTitle"),trackSubtitle=$("trackSubtitle");
 const tracks={
