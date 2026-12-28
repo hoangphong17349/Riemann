@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Hình học Riemann 02 — Đường trắc địa</title>
 <style>
-:root{--bg:#07111f;--panel:#101f32;--ink:#edf5ff;--muted:#a8bad0;--cyan:#69e1e8;--gold:#ffd27a;--pink:#f39acb}
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f32;--ink:#edf5ff;--muted:#a8bad0;--cyan:#69e1e8;--gold:#ffd27a;--pink:#f39acb}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#183456 0,#07111f 55%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
 .shell{width:min(100%,560px);min-height:100vh;margin:auto;padding:18px 16px 34px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
@@ -114,6 +115,16 @@ const scenes = [
 ];
 let index=0;
 const $=id=>document.getElementById(id);
+// Một số chế độ "ép nền tối" lật màu tô đặc tối thành sáng; tô bằng gradient một màu thì giữ nguyên.
+function keepDark(svg){
+ const used=new Set();
+ const out=svg.replace(/fill="#([0-9a-f]{6})"/gi,(m,h)=>{
+  const [r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));
+  if(0.299*r+0.587*g+0.114*b>=100)return m;
+  used.add(h);return `fill="url(#k${h})"`;
+ });
+ return [...used].map(h=>`<linearGradient id="k${h}"><stop stop-color="#${h}"/><stop offset="1" stop-color="#${h}"/></linearGradient>`).join("")+out;
+}
 function render(){
  const s=scenes[index];
  $("sceneNo").textContent=s.tag;$("title").textContent=s.title;if(s.html)$("bodycopy").innerHTML=s.html;else $("bodycopy").textContent=s.body||"";$("note").textContent=s.note||"";
@@ -121,7 +132,7 @@ function render(){
  if(!s.note)$("note").style.display="none";
  $("visual").classList.toggle("full",!!s.full);
  $("counter").textContent=String(index+1).padStart(2,"0")+" / "+scenes.length;
- $("visual").innerHTML=`<svg viewBox="${s.full||"0 0 400 220"}" role="img" aria-label="${s.title}">${s.svg}</svg>`;
+ $("visual").innerHTML=`<svg viewBox="${s.full||"0 0 400 220"}" role="img" aria-label="${s.title}">${keepDark(s.svg)}</svg>`;
  $("dots").innerHTML=scenes.map((_,i)=>`<span class="dot ${i===index?"on":""}"></span>`).join("");
  $("prev").disabled=index===0;$("next").textContent=index===scenes.length-1?"Xem lại ↻":"Tiếp theo →";
 }
