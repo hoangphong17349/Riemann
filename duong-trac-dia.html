@@ -23,7 +23,7 @@ input[type=range]{width:100%;accent-color:var(--cyan);margin:10px 0 0}
 .sceneNo{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 h2{font-size:25px;line-height:1.16;margin:9px 0 12px}
 .visual{height:210px;border-radius:17px;background:radial-gradient(circle at 50% 45%,#1e4363,#0b1727 72%);display:grid;place-items:center;overflow:hidden;margin:2px 0 16px}
-svg{width:100%;height:100%}.bodycopy{color:#d5e3f2;font-size:15px}.bodycopy strong{color:white}
+.visual.infographic{height:350px;background:radial-gradient(circle at 40% 45%,#183653,#0b1727 75%)}\nsvg{width:100%;height:100%}.bodycopy{color:#d5e3f2;font-size:15px}.bodycopy strong{color:white}
 .note{border-left:3px solid var(--cyan);padding:9px 12px;margin-top:12px;background:#122b40;border-radius:0 10px 10px 0;color:#d9edf5;font-size:13px}
 .nav{display:flex;align-items:center;gap:10px;margin-top:15px}
 .nav button{flex:1;border:1px solid #3b5a79;background:#142a42;color:var(--ink);padding:12px;border-radius:12px;font-weight:700;cursor:pointer}
@@ -108,7 +108,48 @@ const scenes = [
 {tag:"02 · Mặt phẳng",title:"Trên mặt phẳng: đường thẳng",body:"Trong hình học Euclid, đường thẳng là đường trắc địa. Với hai điểm bất kỳ, đoạn thẳng nối chúng có độ dài nhỏ nhất.",note:"Metric (độ đo khoảng cách) trên mặt phẳng: ds² = dx² + dy².",svg:`<path d="M50 170 L350 55" stroke="#69e1e8" stroke-width="5" stroke-linecap="round"/><path d="M50 170 Q190 20 350 55" stroke="#f39acb" stroke-width="3" stroke-dasharray="7 7" fill="none"/><circle cx="50" cy="170" r="7" fill="#ffd27a"/><circle cx="350" cy="55" r="7" fill="#ffd27a"/>`},
 {tag:"03 · Mặt cầu",title:"Trên mặt cầu: vòng tròn lớn",body:"Trên hình cầu, đường trắc địa là cung của vòng tròn lớn. Vòng tròn lớn có tâm trùng với tâm hình cầu, như xích đạo hoặc các kinh tuyến.",note:"Đường bay ngắn giữa hai điểm trên Trái Đất thường gần với cung vòng tròn lớn.",svg:`<circle cx="200" cy="110" r="82" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><ellipse cx="200" cy="110" rx="82" ry="27" fill="none" stroke="#496b87" stroke-width="1.5"/><path d="M200 28 C120 72 120 148 200 192 C280 148 280 72 200 28" fill="none" stroke="#496b87" stroke-width="1.5"/><path d="M118 110 Q200 25 282 110" fill="none" stroke="#ffd27a" stroke-width="4"/><circle cx="118" cy="110" r="5" fill="#f39acb"/><circle cx="282" cy="110" r="5" fill="#f39acb"/>`},
 
-{tag:"04 · Vòng tròn lớn",title:"Có vô số vòng tròn lớn trên mặt cầu",body:"Vòng tròn lớn là giao tuyến của mặt cầu với một mặt phẳng đi qua tâm O. Hình dưới cho thấy ba hướng khác nhau: đỏ là xích đạo, xanh dương là phương dọc, xanh lá là phương nghiêng. Cả ba đều có tâm trùng với tâm mặt cầu và bán kính bằng bán kính mặt cầu.",note:"Ba đường chỉ là ba ví dụ. Có vô số mặt phẳng đi qua tâm O, nên có vô số vòng tròn lớn.",svg:`<defs><radialGradient id="sphereGreat" cx="35%" cy="28%"><stop stop-color="#c7edff"/><stop offset=".65" stop-color="#5595d8"/><stop offset="1" stop-color="#1c4c7d"/></radialGradient></defs><circle cx="200" cy="108" r="83" fill="url(#sphereGreat)" stroke="#8edff0" stroke-width="1.5"/><ellipse cx="200" cy="108" rx="83" ry="29" fill="none" stroke="#f04455" stroke-width="4"/><path d="M200 25 C142 62 142 154 200 191 C258 154 258 62 200 25" fill="none" stroke="#1879ff" stroke-width="4"/><path d="M125 151 C144 67 246 39 273 73 C298 105 238 170 162 190 C132 198 112 180 125 151" fill="none" stroke="#36b34a" stroke-width="4"/><circle cx="200" cy="108" r="4" fill="#07111f"/><text x="211" y="103" fill="#edf5ff" font-size="14" font-style="italic">O</text><text x="200" y="211" text-anchor="middle" fill="#d7e8f7" font-size="11">Đỏ: xích đạo · Xanh: hai hướng khác</text>`},
+{tag:"04 · Vòng tròn lớn",title:"Có vô số vòng tròn lớn trên mặt cầu",body:"Vòng tròn lớn là giao tuyến của mặt cầu với một mặt phẳng đi qua tâm O. Hình dưới cho thấy ba hướng khác nhau: đỏ là xích đạo, xanh dương là phương dọc, xanh lá là phương nghiêng. Cả ba đều có tâm trùng với tâm mặt cầu và bán kính bằng bán kính mặt cầu.",note:"Ba đường chỉ là ba ví dụ. Có vô số mặt phẳng đi qua tâm O, nên có vô số vòng tròn lớn.",svg:`<defs>
+<radialGradient id="sphereGreat" cx="34%" cy="27%"><stop stop-color="#d9f4ff"/><stop offset=".62" stop-color="#5798d9"/><stop offset="1" stop-color="#17446f"/></radialGradient>
+<linearGradient id="panelGreat" x2="0" y2="1"><stop stop-color="#203b5b"/><stop offset="1" stop-color="#14283f"/></linearGradient>
+<marker id="arrRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#f26b78"/></marker>
+<marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#62aaff"/></marker>
+<marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#73d58a"/></marker>
+</defs>
+<rect x="8" y="8" width="744" height="464" rx="20" fill="#0b192a" stroke="#355575" stroke-width="2"/>
+<text x="380" y="42" text-anchor="middle" fill="#edf5ff" font-size="25" font-weight="800">Vòng tròn lớn trên mặt cầu</text>
+<!-- Quả cầu và ba mặt phẳng qua tâm -->
+<circle cx="205" cy="250" r="151" fill="url(#sphereGreat)" stroke="#9bdfff" stroke-width="2"/>
+<path d="M54 250 A151 54 0 0 0 356 250" fill="none" stroke="#f26b78" stroke-width="5"/>
+<path d="M54 250 A151 54 0 0 1 356 250" fill="none" stroke="#f26b78" stroke-width="3" stroke-dasharray="10 8" opacity=".72"/>
+<path d="M205 99 C115 142 115 358 205 401 C295 358 295 142 205 99" fill="none" stroke="#62aaff" stroke-width="5"/>
+<path d="M95 328 C105 190 284 111 340 166 C390 216 280 357 158 386 C111 397 81 370 95 328" fill="none" stroke="#73d58a" stroke-width="5"/>
+<circle cx="205" cy="250" r="5" fill="#091725"/><text x="218" y="245" fill="#091725" font-size="23" font-style="italic" font-weight="700">O</text>
+<!-- Chú giải các hướng -->
+<rect x="20" y="66" width="160" height="48" rx="11" fill="#172f4a" stroke="#62aaff" stroke-width="2"/>
+<text x="100" y="86" text-anchor="middle" fill="#eaf4ff" font-size="15" font-weight="700">Vòng tròn lớn</text><text x="100" y="104" text-anchor="middle" fill="#eaf4ff" font-size="14">phương dọc</text>
+<path d="M180 91 Q200 92 210 115" fill="none" stroke="#62aaff" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+<rect x="215" y="61" width="165" height="48" rx="11" fill="#1b352d" stroke="#73d58a" stroke-width="2"/>
+<text x="297" y="81" text-anchor="middle" fill="#effff1" font-size="15" font-weight="700">Vòng tròn lớn</text><text x="297" y="99" text-anchor="middle" fill="#effff1" font-size="14">phương nghiêng</text>
+<path d="M300 109 Q310 135 333 163" fill="none" stroke="#73d58a" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+<rect x="20" y="360" width="158" height="48" rx="11" fill="#3b2530" stroke="#f26b78" stroke-width="2"/>
+<text x="99" y="380" text-anchor="middle" fill="#fff0f1" font-size="15" font-weight="700">Vòng tròn lớn</text><text x="99" y="398" text-anchor="middle" fill="#fff0f1" font-size="14">xích đạo</text>
+<path d="M178 382 Q155 365 139 331" fill="none" stroke="#f26b78" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<!-- Khung đặc điểm -->
+<rect x="405" y="72" width="329" height="390" rx="16" fill="url(#panelGreat)" stroke="#6e83bc" stroke-width="2"/>
+<path d="M405 88 Q405 72 421 72 H718 Q734 72 734 88 V116 H405Z" fill="#303c70"/>
+<text x="569" y="102" text-anchor="middle" fill="#f3f4ff" font-size="21" font-weight="800">Đặc điểm</text>
+<circle cx="427" cy="145" r="5" fill="#79c8ff"/><text x="444" y="150" fill="#edf5ff" font-size="15">Tâm vòng tròn trùng với</text><text x="444" y="170" fill="#edf5ff" font-size="15">tâm mặt cầu O.</text>
+<circle cx="427" cy="196" r="5" fill="#79c8ff"/><text x="444" y="201" fill="#edf5ff" font-size="15">Bán kính vòng tròn lớn bằng</text><text x="444" y="221" fill="#edf5ff" font-size="15">bán kính mặt cầu.</text>
+<circle cx="427" cy="247" r="5" fill="#79c8ff"/><text x="444" y="252" fill="#edf5ff" font-size="15">Có vô số vòng tròn lớn,</text><text x="444" y="272" fill="#edf5ff" font-size="15">theo các hướng khác nhau.</text>
+<path d="M405 291 H734" stroke="#536a9f" stroke-width="1.5"/>
+<path d="M405 291 H734 V325 H405Z" fill="#303c70"/>
+<text x="424" y="315" fill="#f3f4ff" font-size="19" font-weight="800">Ví dụ: đường xích đạo</text>
+<circle cx="490" cy="389" r="48" fill="url(#sphereGreat)" stroke="#9bdfff" stroke-width="1.5"/>
+<ellipse cx="490" cy="389" rx="48" ry="15" fill="none" stroke="#f26b78" stroke-width="4"/>
+<path d="M538 389 L563 365" stroke="#f26b78" stroke-width="2.5"/>
+<text x="570" y="361" fill="#fff0f1" font-size="13">Xích đạo là</text><text x="570" y="379" fill="#fff0f1" font-size="13">một vòng tròn</text><text x="570" y="397" fill="#fff0f1" font-size="13">lớn.</text>
+<rect x="24" y="421" width="352" height="35" rx="10" fill="#203b32" stroke="#73d58a" stroke-width="1.5"/>
+<text x="200" y="444" text-anchor="middle" fill="#eaffdf" font-size="14" font-weight="700">Mỗi mặt phẳng qua O tạo một vòng tròn lớn</text>`},
 {tag:"04 · Phân biệt",title:"Không phải mọi vòng tròn đều là trắc địa",body:"Các đường vĩ tuyến (trừ xích đạo) là những vòng tròn nhỏ. Chúng không phải đường trắc địa trên mặt cầu. Kinh tuyến, nếu xét từng nửa đường nối hai cực, là đường trắc địa.",note:"Một đường cong trông có vẻ “thẳng” trên bản đồ phẳng chưa chắc là trắc địa trên mặt cầu.",svg:`<circle cx="200" cy="110" r="82" fill="#123b58" stroke="#69e1e8" stroke-width="2"/><ellipse cx="200" cy="110" rx="82" ry="18" fill="none" stroke="#f39acb" stroke-width="4"/><ellipse cx="200" cy="110" rx="82" ry="43" fill="none" stroke="#496b87" stroke-width="2"/><path d="M200 28 C145 75 145 145 200 192 C255 145 255 75 200 28" fill="none" stroke="#ffd27a" stroke-width="3"/>`},
 {tag:"05 · Tính chất",title:"Đường trắc địa là đường “thẳng tại chỗ”",body:"Một cách hình dung: nếu chỉ nhìn trong một vùng rất nhỏ quanh một điểm, đường trắc địa không tự bẻ cong trong mặt đó. Đây là tính chất cục bộ (được xét tại từng vùng rất nhỏ).",note:"Cục bộ không đồng nghĩa với ngắn nhất trên toàn bộ mặt.",svg:`<path d="M40 165 Q200 15 360 165" stroke="#315777" stroke-width="2" fill="none"/><path d="M90 137 Q200 58 310 137" stroke="#69e1e8" stroke-width="4" fill="none"/><circle cx="200" cy="82" r="7" fill="#ffd27a"/><path d="M150 82 L250 82" stroke="#f39acb" stroke-width="2" stroke-dasharray="5 5"/><text x="200" y="190" fill="#d7e8f7" font-size="13" text-anchor="middle">Xét trong lân cận rất nhỏ</text>`},
 {tag:"06 · Độ dài",title:"Metric quyết định độ dài",body:"Cho metric (công thức đo độ dài) ds² = gᵢⱼ dxⁱ dxʲ. Độ dài một đường cong được tính bằng cách cộng các đoạn vi phân ds dọc theo đường.",note:"L = ∫ ds. Thay metric khác thì độ dài và đường trắc địa có thể thay đổi.",svg:`<path d="M45 155 C110 30 280 30 355 155" fill="none" stroke="#69e1e8" stroke-width="4"/><path d="M45 155 L355 155" stroke="#f39acb" stroke-width="2" stroke-dasharray="6 6"/><path d="M150 76 L160 91 M160 91 L172 83" stroke="#ffd27a" stroke-width="3" fill="none"/><text x="200" y="190" fill="#d7e8f7" font-size="16" text-anchor="middle">L = ∫ ds</text>`},
@@ -124,7 +165,7 @@ function render(){
  $("sceneNo").textContent=s.tag;$("title").textContent=s.title;$("bodycopy").textContent=s.body;$("note").textContent=s.note;
  $("extraLink").style.display = index===2 ? "block" : "none";
  $("counter").textContent=String(index+1).padStart(2,"0")+" / "+scenes.length;
- $("visual").innerHTML=`<svg viewBox="0 0 400 220" role="img" aria-label="${s.title}">${s.svg}</svg>`;
+ $("visual").classList.toggle("infographic", index===3);\n $("visual").innerHTML=`<svg viewBox="0 0 760 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${s.title}">${s.svg}</svg>`;
  $("dots").innerHTML=scenes.map((_,i)=>`<span class="dot ${i===index?"on":""}"></span>`).join("");
  $("prev").disabled=index===0;$("next").textContent=index===scenes.length-1?"Xem lại ↻":"Tiếp theo →";
 }
