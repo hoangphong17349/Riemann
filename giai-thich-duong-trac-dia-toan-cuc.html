@@ -4,106 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>Hình học Riemann — Vòng tròn lớn</title>
+<title>Đường tròn lớn và cung của đường tròn lớn</title>
 <style>
-:root{--bg:#07111f;--panel:#101f32;--ink:#edf5ff;--muted:#a8bad0;--cyan:#69e1e8;--gold:#ffd27a;--pink:#f39acb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#183456 0,#07111f 55%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-.shell{width:min(100%,560px);min-height:100vh;margin:auto;padding:18px 16px 34px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800}
-.counter{color:var(--muted);font-size:13px}
-h1{font-size:clamp(27px,7vw,40px);line-height:1.08;margin:8px 0 6px}
-.sub{color:var(--muted);margin:0 0 18px}
-.player{background:#13243a;border:1px solid #2d4967;border-radius:16px;padding:12px;margin:14px 0 18px}
-.playerrow{display:flex;align-items:center;gap:11px}
-.play{border:0;border-radius:50%;width:42px;height:42px;background:var(--cyan);color:#06111d;font-size:17px;font-weight:900;cursor:pointer;flex:none}
-.track{min-width:0;flex:1}.track strong{display:block;font-size:13px}.track small{color:var(--muted);font-size:11px}
-.time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--cyan);margin:10px 0 0}
-.scene{background:linear-gradient(155deg,#13263e,#0d1a2b);border:1px solid #29425e;border-radius:24px;padding:19px;min-height:490px;display:flex;flex-direction:column}
-.sceneNo{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-h2{font-size:25px;line-height:1.16;margin:9px 0 12px}
-.visual{height:210px;border-radius:17px;background:radial-gradient(circle at 50% 45%,#1e4363,#0b1727 72%);display:grid;place-items:center;overflow:hidden;margin:2px 0 16px}
-svg{width:100%;height:100%}.bodycopy{color:#d5e3f2;font-size:15px}.bodycopy strong{color:white}
-.note{border-left:3px solid var(--cyan);padding:9px 12px;margin-top:12px;background:#122b40;border-radius:0 10px 10px 0;color:#d9edf5;font-size:13px}
-.nav{display:flex;align-items:center;gap:10px;margin-top:15px}
-.nav button{flex:1;border:1px solid #3b5a79;background:#142a42;color:var(--ink);padding:12px;border-radius:12px;font-weight:700;cursor:pointer}
-.nav button.primary{background:var(--cyan);color:#06111d;border-color:var(--cyan)}
-.dots{display:flex;justify-content:center;gap:6px;margin:14px 0}
-.dot{width:6px;height:6px;border-radius:50%;background:#39516b}.dot.on{background:var(--cyan);width:20px;border-radius:5px}
-.credits{margin-top:18px;padding:14px;border:1px solid #29425e;border-radius:16px;background:#0c1929;color:var(--muted);font-size:12px}
-.credits strong{color:var(--ink)}a{color:var(--cyan)}
-.footer{font-size:11px;color:#8297af;text-align:center;margin-top:14px}
-@media(min-width:560px){.shell{padding-top:26px}.scene{min-height:530px}}
+:root{--bg:#07111f;--panel:#12243a;--ink:#edf5ff;--muted:#b3c4d8;--cyan:#69e1e8;--gold:#ffd27a;--pink:#f39acb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% 0,#193858 0,#07111f 55%);color:var(--ink);font:16px/1.7 system-ui,-apple-system,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:26px 18px 54px}
+a{color:var(--cyan);text-underline-offset:3px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.12;margin:8px 0 14px}
+h2{font-size:clamp(21px,4vw,27px);line-height:1.25;margin:8px 0 12px}
+.lead{color:var(--muted);font-size:18px;max-width:780px}
+.card{background:linear-gradient(145deg,#142a43,#0d1a2b);border:1px solid #2b4968;border-radius:20px;padding:20px;margin:20px 0}
+.pill{display:inline-block;padding:4px 10px;border:1px solid #42617e;border-radius:999px;color:var(--cyan);font-size:12px;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.figure{background:#091727;border:1px solid #233f5d;border-radius:16px;padding:12px;margin:14px 0}
+.figure img{width:100%;height:auto;display:block;border-radius:10px}
+.caption,.small{font-size:13px;color:var(--muted)}
+.caption{margin:8px 2px 0}
+.callout{border-left:4px solid var(--gold);padding:10px 14px;background:#182b40;border-radius:0 12px 12px 0;margin:16px 0}
+strong{color:#fff}
+.key{color:var(--gold);font-weight:750}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.nav a{padding:10px 14px;border-radius:12px;border:1px solid #42617e;text-decoration:none}
+.sources li{margin:8px 0}
+@media(min-width:700px){main{padding-top:38px}.card{padding:26px}}
 </style>
 </head>
 <body>
-<main class="shell">
-  <div class="top"><div class="kicker">Riemannian geometry · Bài bổ sung</div><div class="counter" id="counter">01 / 04</div></div>
-  <h1>Vòng tròn lớn</h1>
-  <p class="sub">Hiểu vòng tròn lớn trên mặt cầu và mối liên hệ của nó với đường trắc địa.</p>
-  <section class="player" aria-label="Trình phát nhạc">
-    <div class="playerrow">
-      <button class="play" id="toggle" aria-label="Phát nhạc">▶</button>
-      <div class="track"><strong id="trackTitle">On &amp; On — Cartoon, Jéja feat. Daniel Levi</strong><small id="trackSubtitle">NCS Release · Nhạc nền bài học</small></div>
-      <div class="time" id="clock">00:00</div>
-    </div>
-    <label for="trackSelect" style="display:block;margin-top:10px;color:var(--muted);font-size:12px">Chọn bài nhạc</label>
-    <select id="trackSelect" aria-label="Chọn bài nhạc" style="width:100%;margin-top:5px;padding:9px 10px;border-radius:9px;border:1px solid #3b5a79;background:#0c1929;color:var(--ink);font:inherit">
-      <option value="onandon">On &amp; On — Cartoon, Jéja</option><option value="symbolism">Symbolism — Electro-Light</option>
-    </select>
-    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua nhạc">
-    <audio id="music" preload="metadata"><source src="assets/music.mp3" type="audio/mpeg"></audio>
-  </section>
-  <section class="scene">
-    <div class="sceneNo" id="sceneNo">01 · Liên hệ với đường trắc địa</div>
-    <h2 id="title">Đường trắc địa nằm trên vòng tròn lớn</h2>
-    <div class="visual" id="visual"></div>
-    <div class="bodycopy" id="bodycopy"></div>
-    <div class="note" id="note"></div>
-  </section>
-  <div class="dots" id="dots"></div>
-  <div class="nav"><button id="prev">← Trước</button><button class="primary" id="next">Tiếp theo →</button></div>
-  <section class="credits">
-    <strong>Music credits</strong><br>
-    <div id="creditOnandon">Song: Cartoon, Jéja - On &amp; On (feat. Daniel Levi) [NCS Release]<br>Music provided by NoCopyrightSounds<br>Free Download/Stream: <a href="https://ncs.io/onandon" target="_blank" rel="noopener">https://ncs.io/onandon</a></div>
-    <div id="creditSymbolism" style="display:none;margin-top:10px">Song: Electro-Light - Symbolism [NCS Release]<br>Music provided by NoCopyrightSounds<br>Free Download/Stream: <a href="https://ncs.io/symbolism" target="_blank" rel="noopener">https://ncs.io/symbolism</a></div>
-    <br><strong>Ghi chú giấy phép:</strong> NCS cho phép dùng miễn phí trong video/livestream của nhà sáng tạo độc lập khi ghi công. Hình thức sử dụng khác có thể cần giấy phép riêng. Xem <a href="https://ncs.io/usage-policy" target="_blank" rel="noopener">NCS Usage Policy</a>.
-  </section>
-  <div class="footer">Nhạc chỉ phát khi bạn bấm nút ▶. Vuốt ngang hoặc dùng nút để chuyển cảnh.</div>
+<main id="top">
+<div class="eyebrow">Hình học Riemann · Giải thích bổ sung</div>
+<h1>Đường tròn lớn và cung của đường tròn lớn</h1>
+<p class="lead">Có một điểm dễ gây nhầm lẫn: “đường tròn lớn” không phải là một cung dài. Đó là đường tròn lớn nhất có thể tạo ra khi cắt mặt cầu bằng một mặt phẳng đi qua tâm của nó.</p>
+
+<section class="card">
+<span class="pill">01 · Khái niệm cơ bản</span>
+<h2>Đường tròn lớn là gì?</h2>
+<p>Hãy tưởng tượng bạn có một quả bóng hình cầu và dùng một mặt phẳng cắt quả bóng.</p>
+<ul>
+<li>Nếu mặt phẳng đi qua đúng tâm quả cầu, giao tuyến giữa mặt phẳng và mặt cầu là một <strong>đường tròn lớn</strong>.</li>
+<li>Nếu mặt phẳng không đi qua tâm, giao tuyến là một <strong>đường tròn nhỏ</strong>, có bán kính nhỏ hơn.</li>
+</ul>
+<div class="grid">
+<div class="figure">
+<img src="https://images.openai.com/static-rsc-4/bHkp-LSSSmmJFgv4e5HCO_HERkx7--znM0DVNjEgpijULp_WZhh5-zHiWrPLAwG1Z4CQgGbcQOB3A5asRr2_m7-iyCjTLIixo_4oSUMD_PPUAPvO95cd_xXv5UrCJ66uprz-k0nK4PUdm0qFSXraNCVbkQpXjPwLTXntZ2sErzc?purpose=inline" alt="Minh họa đường tròn lớn trên mặt cầu" loading="lazy">
+<p class="caption">Minh họa đường tròn lớn trên mặt cầu.</p>
+</div>
+<div class="figure">
+<img src="https://images.openai.com/static-rsc-4/782Vdff8N-D4QTXX5ddd3RmwMFQ29z3KFVedny2X3VdTGsSQun5EV0vBzPdWNx0tGVbcbUAjhBeE0VQMDcrcc0H3fdGt--oQoFPixgVUokPeqp_FPSzASz5Yy05oC8na2sIL0hkcmQtk0HeEhVSsy_emQDbT2nup4RqgtdjD6QU?purpose=inline" alt="Minh họa các đường tròn trên Trái Đất" loading="lazy">
+<p class="caption">Minh họa các đường tròn trên Trái Đất.</p>
+</div>
+</div>
+<p>Ví dụ trên Trái Đất:</p>
+<ul>
+<li>Xích đạo là một đường tròn lớn.</li>
+<li>Các vĩ tuyến khác xích đạo là những đường tròn nhỏ.</li>
+<li>Các kinh tuyến (những đường nối hai cực) nằm trên các đường tròn lớn.</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="pill">02 · Từ đường tròn đến cung</span>
+<h2>Vậy cung của đường tròn lớn là gì?</h2>
+<p>Đường tròn lớn là một vòng khép kín. Khi chọn hai điểm A và B trên vòng tròn đó, ta có hai cung nối A với B:</p>
+<ul>
+<li><strong>Cung ngắn</strong>: phần đường cong ngắn hơn giữa A và B.</li>
+<li><strong>Cung dài</strong>: phần đường cong còn lại, đi vòng xa hơn.</li>
+</ul>
+<div class="figure">
+<img src="https://images.openai.com/static-rsc-4/0uf4D9dZKKtGFd8pkUEWf_lAac2HrEBM8tVFbK1aZrx1LRjH7KSINGFpBkPIy1OxtKvkDNB4LuFzDvulbJSo0qxz-l5oMKjpQ8Uyf7Yc3N-vKWUROo-yh4bu6rqsWRf1ia6X89QiiU4SwAJMWCrytJgnnckudekrh-KLTJgoiNA?purpose=inline" alt="Minh họa hai cung nối hai điểm trên đường tròn lớn" loading="lazy">
+<p class="caption">Hai cung nối cùng hai điểm A và B trên một đường tròn.</p>
+</div>
+<div class="callout"><strong>Lưu ý về cách gọi:</strong> Trong bài này, nên nói “cung của đường tròn lớn” để chỉ một cung nằm trên đường tròn lớn. Không nên hiểu cụm đó là “cung dài”: cung ấy có thể là cung ngắn hoặc cung dài.</div>
+<p>Thông thường, khi nói đến đường trắc địa ngắn nhất trên mặt cầu giữa hai điểm không đối cực, ta chọn <strong>cung ngắn hơn</strong> của đường tròn lớn đi qua hai điểm đó.</p>
+</section>
+
+<section class="card">
+<span class="pill">03 · Liên hệ với đường trắc địa</span>
+<h2>Tại sao đường trắc địa trên mặt cầu là cung của đường tròn lớn?</h2>
+<p>Hãy tưởng tượng bạn muốn đi từ Việt Nam đến một địa điểm ở châu Mỹ. Bạn phải di chuyển trên bề mặt Trái Đất, chứ không đi xuyên qua lòng Trái Đất.</p>
+<p>Trên mặt cầu, đường trắc địa (đường “thẳng” theo hình học của mặt cầu) chính là một phần của đường tròn lớn. Vì vậy, đường đi ngắn nhất giữa hai điểm không đối cực nằm trên cung ngắn của đường tròn lớn nối chúng.</p>
+<div class="grid">
+<div class="figure">
+<p><strong>Trong mặt phẳng</strong></p>
+<p>Đường trắc địa là đoạn thẳng.</p>
+</div>
+<div class="figure">
+<p><strong>Trên mặt cầu</strong></p>
+<p>Đường trắc địa là cung của đường tròn lớn.</p>
+</div>
+</div>
+<p class="small">Nói chính xác hơn: mọi cung nằm trên đường tròn lớn đều là một đoạn của đường trắc địa. Nhưng không phải cung nào cũng là đường ngắn nhất giữa hai đầu mút của nó.</p>
+</section>
+
+<section class="card">
+<span class="pill">04 · Liên hệ với hình trong bài học</span>
+<h2>Đọc hình minh họa như thế nào?</h2>
+<p>Đường màu vàng trong hình bài học biểu diễn một cung của đường tròn lớn. Hai chấm màu hồng là hai điểm đầu và cuối của cung.</p>
+<p>Tuy nhiên, hình minh họa chưa thể hiện rõ mặt phẳng đi qua tâm quả cầu. Vì vậy, người xem có thể chưa hiểu vì sao đường cong ấy được gọi là một phần của đường tròn lớn.</p>
+<div class="callout"><strong>Cần nhớ:</strong> Đường tròn lớn là giao tuyến giữa mặt cầu và một mặt phẳng đi qua tâm mặt cầu. Một cung của đường tròn lớn là một đường trắc địa trên mặt cầu.</div>
+<p>Đây là lý do hình học Riemann (nghiên cứu hình học trên những không gian có thể cong) không thể chỉ dùng khái niệm đường thẳng như trong hình học phẳng.</p>
+</section>
+
+<section class="card">
+<h2>Tài liệu hình ảnh tham khảo</h2>
+<ul class="sources">
+<li><a href="https://images.openai.com/static-rsc-4/bHkp-LSSSmmJFgv4e5HCO_HERkx7--znM0DVNjEgpijULp_WZhh5-zHiWrPLAwG1Z4CQgGbcQOB3A5asRr2_m7-iyCjTLIixo_4oSUMD_PPUAPvO95cd_xXv5UrCJ66uprz-k0nK4PUdm0qFSXraNCVbkQpXjPwLTXntZ2sErzc?purpose=inline" target="_blank" rel="noopener noreferrer">Great Circle – Citizendium</a></li>
+<li><a href="https://images.openai.com/static-rsc-4/782Vdff8N-D4QTXX5ddd3RmwMFQ29z3KFVedny2X3VdTGsSQun5EV0vBzPdWNx0tGVbcbUAjhBeE0VQMDcrcc0H3fdGt--oQoFPixgVUokPeqp_FPSzASz5Yy05oC8na2sIL0hkcmQtk0HeEhVSsy_emQDbT2nup4RqgtdjD6QU?purpose=inline" target="_blank" rel="noopener noreferrer">Systems of Location – GEOG 101</a></li>
+<li><a href="https://images.openai.com/static-rsc-4/IvJ8Xc7ArY9wMM8PufLBDa5fl-ma0p5RAhezyG9QvXSjwFrD0ZOwVrfjahdFXFtlOdnbqYSsbnGApnU5FpbWG8Pmp0TKMDprlon99qkwRqAVF64cv9_fzASGTQ80LeinL6E1-N3Ljh1bqKQP8JwRuc_J41ctQf_CUslocGQqH6s?purpose=inline" target="_blank" rel="noopener noreferrer">INS and IRS – Study Aircrafts</a></li>
+<li><a href="https://medium.com/@mustafa.dokumaci/how-i-learnt-great-circle-distance-4148f66c0c64" target="_blank" rel="noopener noreferrer">How I learned the great circle distance – Medium</a></li>
+</ul>
+</section>
+
+<div class="nav">
+<a href="duong-trac-dia.html">← Quay lại bài Đường trắc địa</a>
+<a href="#top">Lên đầu trang ↑</a>
+</div>
 </main>
-<script>
-const scenes = [
-{tag:'01 · Liên hệ với đường trắc địa',title:'Đường trắc địa nằm trên vòng tròn lớn',body:'Trên mặt cầu, một đường trắc địa nằm trên một vòng tròn lớn. Hình minh họa chọn hai điểm A và B; cung màu vàng là phần đường tròn lớn nối hai điểm đó.',note:'Vòng tròn lớn là cả đường tròn khép kín. Cung màu vàng chỉ là một phần của vòng tròn ấy.',svg:"<defs><radialGradient id='sphere1' cx='35%' cy='28%'><stop stop-color='#bcecff'/><stop offset='.65' stop-color='#4389ce'/><stop offset='1' stop-color='#17416b'/></radialGradient></defs><circle cx='200' cy='108' r='82' fill='url(#sphere1)' stroke='#8edff0' stroke-width='1.5'/><ellipse cx='200' cy='108' rx='82' ry='28' fill='none' stroke='#547b9c' stroke-dasharray='5 5' opacity='.8'/><path d='M118 108 C140 65 260 65 282 108' fill='none' stroke='#ffd27a' stroke-width='5' stroke-linecap='round'/><path d='M118 108 C140 151 260 151 282 108' fill='none' stroke='#7da6c5' stroke-width='2' stroke-dasharray='5 5'/><circle cx='118' cy='108' r='5' fill='#f39acb'/><circle cx='282' cy='108' r='5' fill='#f39acb'/><text x='108' y='94' fill='#edf5ff' font-size='13'>A</text><text x='288' y='94' fill='#edf5ff' font-size='13'>B</text><text x='200' y='195' text-anchor='middle' fill='#d7e8f7' font-size='12'>Cung màu vàng nằm trên vòng tròn lớn</text>"},
-{tag:'02 · Ba hướng khác nhau',title:'Mặt cầu có vô số vòng tròn lớn',body:'Đây là ba ví dụ về vòng tròn lớn trên cùng một mặt cầu: màu đỏ theo hướng xích đạo, màu xanh dương theo hướng dọc và màu xanh lá theo hướng nghiêng. Cả ba đều đi qua tâm mặt cầu theo mặt phẳng tạo ra chúng.',note:'Ba đường được vẽ để dễ nhìn các hướng khác nhau. Thực tế có vô số vòng tròn lớn trên mặt cầu.',svg:"<defs><radialGradient id='sphere2' cx='35%' cy='28%'><stop stop-color='#c7edff'/><stop offset='.65' stop-color='#5595d8'/><stop offset='1' stop-color='#1c4c7d'/></radialGradient></defs><circle cx='190' cy='110' r='88' fill='url(#sphere2)' stroke='#8edff0' stroke-width='1.5'/><ellipse cx='190' cy='110' rx='88' ry='29' fill='none' stroke='#f04455' stroke-width='4'/><path d='M190 22 C130 58 130 162 190 198 C250 162 250 58 190 22' fill='none' stroke='#1879ff' stroke-width='4'/><path d='M112 151 C140 65 238 38 268 73 C296 108 230 176 157 196 C123 205 100 184 112 151' fill='none' stroke='#36b34a' stroke-width='4'/><circle cx='190' cy='110' r='4' fill='#07111f'/><text x='202' y='106' fill='#edf5ff' font-size='14' font-style='italic'>O</text><text x='190' y='216' text-anchor='middle' fill='#d7e8f7' font-size='11'>Đỏ: xích đạo · Xanh: hai hướng khác</text>"},
-{tag:'03 · Định nghĩa',title:'Điều gì làm nên một vòng tròn lớn?',body:'Hãy tưởng tượng dùng một mặt phẳng cắt quả cầu. Nếu mặt phẳng đi qua tâm O của mặt cầu, giao tuyến tạo thành một vòng tròn lớn. Vì mặt phẳng đi qua tâm nên bán kính vòng tròn này bằng bán kính mặt cầu.',note:'Nếu mặt phẳng cắt không đi qua tâm, giao tuyến là một đường tròn nhỏ hơn — không phải vòng tròn lớn.',svg:"<circle cx='200' cy='110' r='82' fill='#17436b' stroke='#69e1e8' stroke-width='2'/><ellipse cx='200' cy='110' rx='82' ry='31' fill='none' stroke='#ffd27a' stroke-width='4'/><path d='M118 110 H282' stroke='#f39acb' stroke-width='2' stroke-dasharray='5 5'/><circle cx='200' cy='110' r='4' fill='#fff'/><text x='211' y='104' fill='#fff' font-size='13'>O</text><path d='M200 110 L282 110' stroke='#69e1e8' stroke-width='3'/><text x='236' y='99' fill='#69e1e8' font-size='12'>R</text><text x='200' y='195' text-anchor='middle' fill='#d7e8f7' font-size='12'>Bán kính vòng tròn lớn = R</text>"},
-{tag:'04 · Ví dụ',title:'Xích đạo là một vòng tròn lớn',body:'Đường xích đạo chia Trái Đất thành hai bán cầu bằng nhau. Mặt phẳng xích đạo đi qua tâm Trái Đất, vì vậy đường xích đạo là một vòng tròn lớn. Các vĩ tuyến khác xích đạo là những đường tròn nhỏ.',note:'Ghi nhớ: xích đạo là một ví dụ; các vòng tròn lớn khác có thể nghiêng theo nhiều hướng.',svg:"<circle cx='200' cy='105' r='82' fill='#17436b' stroke='#69e1e8' stroke-width='2'/><ellipse cx='200' cy='105' rx='82' ry='28' fill='none' stroke='#ffd27a' stroke-width='4'/><path d='M118 105 Q200 77 282 105' fill='none' stroke='#ffd27a' stroke-width='2' stroke-dasharray='5 5'/><path d='M135 65 Q200 105 265 65 M135 145 Q200 105 265 145' fill='none' stroke='#527b9c' stroke-width='2'/><text x='200' y='205' text-anchor='middle' fill='#d7e8f7' font-size='12'>Xích đạo: mặt phẳng đi qua tâm Trái Đất</text>"}
-];
-let index=0;
-const $=id=>document.getElementById(id);
-function render(){
- const s=scenes[index];
- $('sceneNo').textContent=s.tag;$('title').textContent=s.title;$('bodycopy').textContent=s.body;$('note').textContent=s.note;
- $('counter').textContent=String(index+1).padStart(2,'0')+' / '+scenes.length;
- $('visual').innerHTML="<svg viewBox='0 0 400 220' role='img' aria-label='"+s.title+"'>"+s.svg+"</svg>";
- $('dots').innerHTML=scenes.map((_,i)=>"<span class='dot "+(i===index?'on':'')+"'></span>").join('');
- $('prev').disabled=index===0;$('next').textContent=index===scenes.length-1?'Xem lại ↻':'Tiếp theo →';
-}
-$('prev').addEventListener('click',()=>{index=Math.max(0,index-1);render()});
-$('next').addEventListener('click',()=>{index=(index+1)%scenes.length;render()});
-const audio=$('music'),toggle=$('toggle'),seek=$('seek'),clock=$('clock'),trackSelect=$('trackSelect');
-const tracks={onandon:{src:'assets/music.mp3',title:'On & On — Cartoon, Jéja feat. Daniel Levi',subtitle:'NCS Release · Nhạc nền bài học',credit:'creditOnandon'},symbolism:{src:'assets/symbolism.mp3',title:'Symbolism — Electro-Light',subtitle:'NCS Release · Nhạc nền bài học',credit:'creditSymbolism'}};
-function fmt(t){if(!Number.isFinite(t))return'00:00';return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')}
-trackSelect.addEventListener('change',()=>{const t=tracks[trackSelect.value],playing=!audio.paused;audio.pause();audio.src=t.src;audio.load();audio.currentTime=0;$('trackTitle').textContent=t.title;$('trackSubtitle').textContent=t.subtitle;$('creditOnandon').style.display=t.credit==='creditOnandon'?'block':'none';$('creditSymbolism').style.display=t.credit==='creditSymbolism'?'block':'none';clock.textContent='00:00';seek.value=0;toggle.textContent='▶';if(playing)audio.play().then(()=>toggle.textContent='Ⅱ').catch(()=>{})});
-toggle.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();toggle.textContent='Ⅱ'}catch(e){toggle.textContent='▶'}}else{audio.pause();toggle.textContent='▶'}});
-audio.addEventListener('timeupdate',()=>{clock.textContent=fmt(audio.currentTime);if(audio.duration)seek.value=Math.round(audio.currentTime/audio.duration*1000)});
-audio.addEventListener('ended',()=>{toggle.textContent='▶';seek.value=0});
-seek.addEventListener('input',()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration});
-document.addEventListener('keydown',e=>{const t=e.target,tag=t&&t.tagName?t.tagName.toLowerCase():'';if(tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable))return;if(e.key==='ArrowRight'){e.preventDefault();index=Math.min(scenes.length-1,index+1);render()}else if(e.key==='ArrowLeft'){e.preventDefault();index=Math.max(0,index-1);render()}});
-let touchX=0;
-$('visual').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});
-$('visual').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55){index=Math.max(0,Math.min(scenes.length-1,index+(dx<0?1:-1)));render()}},{passive:true});
-render();
-</script>
 </body>
 </html>
